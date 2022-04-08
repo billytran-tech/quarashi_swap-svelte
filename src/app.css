@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    background-color: #0B0B12;
+}
+
+.gradient {
+    position: absolute;
+    top: 100px;
+    left: calc(50% - 30%);
+    z-index: 0;
+    display: block;
+    width: 60%;
+    height: 60%;
+    background-image: radial-gradient(rgb(201, 33, 205) 0%,#0B0B12 70%,#0B0B12 100%);
+    filter: blur(180px);
+    content: "";
+}
+
+.btn-primary {
+    color: white;
+    background-color: #0B0B12;
+    border: none;
+}
+
+.btn-primary:hover {
+    color: #C921CD;
+    background-color: #0B0B12;    
+}
+
+.btn-secondary {
+    color: white;
+    background-color: #C921CD;
+    border: none;
+}
