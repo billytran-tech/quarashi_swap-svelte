@@ -44,10 +44,6 @@
 </div>
 
 <style>
-    .modal .modal-box {
-        background: rgba(11, 11, 18, 0.9);
-    }
-
     .search-input-group {
         background: rgba(255, 255, 255, 0.1);
     }
