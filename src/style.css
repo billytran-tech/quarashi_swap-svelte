@@ -34,6 +34,7 @@ body {
     color: white;
     background-color: #C921CD;
     border: none;
+    cursor: pointer;
 }
 
 .modal .modal-box {
@@ -42,4 +43,10 @@ body {
 
 .active {
     color: #C921CD;
+}
+
+.select-token {
+    color: white;
+    background-color: #0B0B12;
+    border: 1px solid #C921CD;
 }

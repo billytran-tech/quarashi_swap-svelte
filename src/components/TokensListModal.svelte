@@ -1,13 +1,17 @@
 <script>
-    import NetItem from '../components/NetItem.svelte';
+    import ChainItem from './ChainItem.svelte';
+    import TokenItem from './TokenItem.svelte';
+    //import { chains } from '../chains';
+    import { storeChains, selectChain } from '../stores.js'
 
-    export let nets = []
+    $: chain = $storeChains.filter(c => c.name === $selectChain.chain)[0]
+
 </script>
 
 <input type="checkbox" id="modal-tokenlist" class="modal-toggle">
 <div class="modal">
-    <div class="modal-box relative">
-        <label for="modal-tokenlist" class="btn btn-sm btn-circle absolute right-2 top-2">✕</label>
+    <div class="modal-box relative" style="max-width:600px; width:600px">
+        <label for="modal-tokenlist" class="btn btn-sm btn-circle absolute right-2 top-2" id="btn_modal_token_list_close">✕</label>
         <h3 class="text-lg font-bold text-white">Tokens List</h3>
         <div class="flex items-center justify-center mt-5">
             <div class="flex rounded-lg w-full search-input-group">
@@ -19,27 +23,20 @@
                 </button>
             </div>
         </div>
-        <div class="grid grid-cols-2 gap-5 mt-5">
-            <div class="list-nets rounded-lg">
-                <div class="grid grid-cols-2 gap-3 p-5">
-                    {#each nets as net}
-                    <NetItem {net} />
+        <div class="flex gap-5 mt-5">
+            <div class="list-chains w-2/5 rounded-lg">
+                <div class="grid grid-cols-2 gap-3 p-4">
+                    {#each $storeChains as chain}
+                    <ChainItem {chain} />
                     {/each} 
                 </div>
             </div>
-            <div class="py-5 list-coins">
-                <div class="flex justify-between items-center gap-2">
-                    <div class="p-2 rounded-full" style="background: rgba(255, 255, 255, 0.2);">
-                        <img src="/net_exchange.png" alt="icon image" width="24" height="24">
-                    </div>
-                    <div class="flex-col flex-grow text-white">
-                        <div class="text-sm font-medium">RBC</div>
-                        <div class="text-xs font-thin">Rubic</div>
-                    </div>
-                    <img src="/star.png" alt="icon image" width="24" height="24">
-                </div>
+            <div class="w-3/5 py-5 list-coins">
+                {#each chain.tokens as token}
+                <TokenItem {token} />
+                {/each}
             </div>
-            </div>
+        </div>
     </div>
 </div>
 
@@ -48,7 +45,8 @@
         background: rgba(255, 255, 255, 0.1);
     }
 
-    .list-nets {
+    .list-chains {
         background: rgba(255, 255, 255, 0.1);
     }
+
 </style>

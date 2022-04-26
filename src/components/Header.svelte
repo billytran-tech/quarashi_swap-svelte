@@ -1,8 +1,11 @@
 <script>
     import { Link } from 'svelte-routing';
     import ConnectWalletModal from './ConnectWalletModal.svelte';
-    import { menu } from '../stores.js'
+    import { menu, storeWalletProvider } from '../stores.js'
     
+    function handleLogout() {
+        console.log('logout')
+    }
 </script>
 
 <div class="navbar bg-transparent z-10 p-8">
@@ -11,15 +14,23 @@
         <a href="/" class="normal-case text-xl text-white ml-4">QUARASHI</a>        
     </div>
     <div class="navbar-center hidden lg:flex">
-        <!--<a href="/" on:click={()=>$menu='swaps'}><span class="btn-primary rounded-full px-6 py-3 {$menu=='swaps' ? 'active' : ''}">Swaps</span></a>
-        <a href="/" on:click={()=>$menu='multichain'}><span class="btn-primary rounded-full px-6 py-3 ml-6 {$menu=='multichain' ? 'active' : ''}">Multi-Chain</span></a>-->
         <Link to="/" on:click={()=>$menu='swaps'} class="btn-primary rounded-full px-6 py-3 {$menu=='swaps' ? 'active' : ''}">Swaps</Link>
         <Link to="/" on:click={()=>$menu='multichain'} class="btn-primary rounded-full px-6 py-3 ml-6 {$menu=='multichain' ? 'active' : ''}">Multi-Chain</Link>
     </div>
     <div class="navbar-end">
-        <!--<a href="/my-trades"><span class="btn-primary rounded-full px-6 py-3 {$menu=='my-trades' ? 'active' : ''}">My Trades</span></a>-->
         <Link to="/my-trades" class="btn-primary rounded-full px-6 py-3 {$menu=='my-trades' ? 'active' : ''}">My Trades</Link>
+        {#if $storeWalletProvider==null}
         <label for="modal-connect-wallet" class="btn-secondary rounded-full px-6 py-3 ml-6">Connect Wallet</label>
+        {:else}
+        <div class="dropdown dropdown-end">
+            <label tabindex="0" class="btn-secondary rounded-full px-6 py-3 ml-6">
+                {$storeWalletProvider.address.substring(0, 5)+'...'+$storeWalletProvider.address.substring($storeWalletProvider.address.length-3)}
+            </label>
+            <ul tabindex="0" class="menu menu-compact dropdown-content mt-3 p-2 shadow bg-base-100 rounded-box w-52">
+                <li><a on:click="{handleLogout}">Logout</a></li>
+            </ul>
+        </div>
+        {/if}
         <a href="#" class="ml-6"><img src="/setting.png" alt="icon image" width="24" height="24"></a>
         <div class="dropdown dropdown-end">
             <label tabindex="0" class="btn btn-ghost lg:hidden">

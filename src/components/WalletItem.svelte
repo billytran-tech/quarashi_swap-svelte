@@ -1,10 +1,37 @@
 <script>
+    import { storeWalletProvider, rubicSDK } from '../stores.js'
+    import { configuration } from '../rpc-providers';
+
     export let wallet
 
     let imageSrc='/wallet-logos/'+wallet.logo
+
+    async function connectWallet(wallet) {
+        if (typeof window.ethereum === 'undefined') {
+            window.toastProvider.addMessage('Metamask is not installed', {
+                variant: 'failure'
+            });
+            return;
+        }
+
+        const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+        const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+        $storeWalletProvider = {
+            address: accounts[0],
+            chainId,
+            core: window.ethereum
+        }
+
+        const walletProvider = $storeWalletProvider
+        let updateConfiguration = {...configuration, walletProvider};
+        await $rubicSDK.updateConfiguration(updateConfiguration);
+        
+        document.getElementById("btn_modal_connect_wallet_close").click();
+        
+    }
 </script>
 
-<div class="flex justify-between items-center wallet-item mt-5">
+<div class="flex justify-between items-center wallet-item mt-5" on:click={() => connectWallet(wallet)}>
     <span class="active">{wallet.name}</span>
     <img src="{imageSrc}" alt="icon image" width="24" height="24">
 </div>
