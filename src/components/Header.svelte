@@ -4,7 +4,7 @@
     import { menu, storeWalletProvider } from '../stores.js'
     
     function handleLogout() {
-        console.log('logout')
+        $storeWalletProvider = null
     }
 </script>
 

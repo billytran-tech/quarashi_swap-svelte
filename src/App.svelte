@@ -4,28 +4,37 @@
     import { Router, Route } from 'svelte-routing';
     import Home from './routes/Home.svelte';
     import MyTrades from './routes/MyTrades.svelte';
-    import { rubicSDK } from './stores';
-    import { configuration } from './rpc-providers';
+    import { rubicSDK, storeWalletProvider } from './stores';
+    import { configuration } from './constants/rpc-providers';
   
     export let url = '';
 
     if(!$rubicSDK){
         initRubicSDK()
+        initConnectWallet()
     }
 
     async function initRubicSDK() {
         // create SDK instance
         $rubicSDK = await RubicSDK.SDK.createSDK(configuration);
-        console.log($rubicSDK)
-        /*const cryptoPriceApi = $rubicSDK.cryptoPriceApi;
-        const tokenUSDPrice = await cryptoPriceApi.getErc20TokenPrice({address:'0xdAC17F958D2ee523a2206206994597C13D831ec7', blockchain:'ETH'});
-        console.log(tokenUSDPrice)
-        const nativeCoinUSDPrice = await cryptoPriceApi.getNativeCoinPrice('ETH');
-        console.log(nativeCoinUSDPrice)*/
-        //console.log(Math.pow(10, 0));        
     }
 
-    
+    async function initConnectWallet() {
+        if(window.ethereum.isConnected()){
+            console.log(window.ethereum)
+            const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+            const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+            $storeWalletProvider = {
+                address: accounts[0],
+                chainId,
+                core: window.ethereum
+            }
+
+            const walletProvider = $storeWalletProvider
+            let updateConfiguration = {...configuration, walletProvider};
+            await $rubicSDK.updateConfiguration(updateConfiguration);
+        }
+    }    
     
 </script>
 

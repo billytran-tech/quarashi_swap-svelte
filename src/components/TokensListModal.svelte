@@ -1,10 +1,10 @@
 <script>
     import ChainItem from './ChainItem.svelte';
     import TokenItem from './TokenItem.svelte';
-    //import { chains } from '../chains';
-    import { storeChains, selectChain } from '../stores.js'
+    import { chains } from '../constants/chains';
+    import { selectChain } from '../stores.js'
 
-    $: chain = $storeChains.filter(c => c.name === $selectChain.chain)[0]
+    $: chain = $selectChain.chain
 
 </script>
 
@@ -26,7 +26,7 @@
         <div class="flex gap-5 mt-5">
             <div class="list-chains w-2/5 rounded-lg">
                 <div class="grid grid-cols-2 gap-3 p-4">
-                    {#each $storeChains as chain}
+                    {#each chains as chain}
                     <ChainItem {chain} />
                     {/each} 
                 </div>

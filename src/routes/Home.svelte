@@ -3,11 +3,9 @@
     import SelectChain from '../components/SelectChain.svelte';
     import TokenFrom from '../components/TokenFrom.svelte';
     import TokenTo from '../components/TokenTo.svelte';
-    import { swapInfo, storeChains } from '../stores.js'
-    //import { chains } from '../chains';
-
-    $: fromChain = $storeChains.filter(c => c.name == $swapInfo.fromChain)[0] 
-    $: toChain = $storeChains.filter(c => c.name == $swapInfo.toChain)[0] 
+    import DexList from '../components/DexList.svelte';
+    import { swapInfo } from '../stores.js'
+    
 </script>
 
 <div class="flex flex-grow">
@@ -20,11 +18,11 @@
                 </div>
                 
                 <div class="flex justify-between items-center mt-5 px-5 py-3 net-section rounded-xl">
-                    <SelectChain  chain={fromChain}/>
+                    <SelectChain  chain={$swapInfo.fromChain}/>
                     <div class="rounded-full p-3" style="background: rgba(11, 11, 18, 0.8);">
                         <img src="/net_exchange.png" alt="icon image" width="24" height="24">
                     </div>
-                    <SelectChain  chain={toChain}/>
+                    <SelectChain  chain={$swapInfo.toChain}/>
                 </div>
                 
                 <div class="mt-10">
@@ -41,7 +39,11 @@
                     <TokenTo />
                 </div>
 
-                <div class="btn-primary w-full rounded-full px-6 py-3 text-center mt-10"><a href="#" >Connect Wallet</a></div>
+                <div class="mt-10">
+                    <DexList />
+                </div>
+
+                <div class="btn-connect-wallet w-full rounded-full px-6 py-3 text-center mt-10"><a href="#" >Connect Wallet</a></div>
 
                 <TokensListModal />                
                 
@@ -52,8 +54,7 @@
 
 <style>
     .card {
-        background-color: #0B0B12;
-        background: rgba(11, 11, 18, 0.6);
+        background: rgba(11, 11, 18, 0.7);
         margin:0 auto;
         min-width: 600px;
     }
@@ -73,5 +74,15 @@
         input[type=number]::-webkit-outer-spin-button { 
         -webkit-appearance: none; 
         margin: 0; 
-    }    
+    }
+
+    .btn-connect-wallet {
+        color: white;
+        background-color: #262526;
+        border: none;
+    }
+
+    .btn-connect-wallet:hover {
+        background-color: #C921CD;    
+    }
 </style>

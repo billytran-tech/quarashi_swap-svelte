@@ -1,6 +1,6 @@
 <script>
     import { storeWalletProvider, rubicSDK } from '../stores.js'
-    import { configuration } from '../rpc-providers';
+    import { configuration } from '../constants/rpc-providers';
 
     export let wallet
 

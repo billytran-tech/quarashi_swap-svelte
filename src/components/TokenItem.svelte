@@ -1,41 +1,52 @@
 <script>
-    import { rubicSDK, selectChain, swapInfo, storeWalletProvider, storeChains } from '../stores.js'
-    //import { chains } from '../chains';
+    import { rubicSDK, selectChain, swapInfo, storeWalletProvider } from '../stores.js'
+    import { NATIVE_TOKEN_ADDRESS } from '../constants/native-token-address';
 
     export let token
 
-    function handleSelectToken() {
+    async function handleSelectToken() {
+        let price = await getPrice(token)
+        token = {...token, price};
+        console.log(token)
         if($selectChain.fromTo == 'from')
-            $swapInfo.fromToken=token.symbol
+            $swapInfo.fromToken=token
         else
-            $swapInfo.toToken=token.symbol
+            $swapInfo.toToken=token
 
         document.getElementById("btn_modal_token_list_close").click();
     }
 
-    async function getAmount() {
-        let chain = $storeChains.filter(c => c.name === $selectChain.chain)[0]
-        /*const web3Public = $rubicSDK.web3PublicService.getWeb3Public(chain.symbol)
-        
-        let balance = 0
-        if(token.address=='')
-            balance = await web3Public.getBalance($storeWalletProvider.address)
-        else
-            balance = await web3Public.getBalance($storeWalletProvider.address, token.address)*/
-            console.log(chain.symbol)
+    async function getPrice(_token){
         const cryptoPriceApi = $rubicSDK.cryptoPriceApi;
-        let balance = await cryptoPriceApi.getErc20TokenPrice(token.address, chain.symbol);
-
-        console.log(balance)
-        return balance
+        let chain = $selectChain.chain
+        let price
+        if(_token.address == NATIVE_TOKEN_ADDRESS){
+            price = await cryptoPriceApi.getNativeCoinPrice(chain.symbol);
+        }else{
+            price = await cryptoPriceApi.getErc20TokenPrice({ address: _token.address, blockchain: chain.symbol });
+        }
+        
+        return price.toNumber() == NaN ? 0 : price.toNumber()
     }
 
-    let amount = 0
-    $: {
-        if(!$storeWalletProvider){
-            amount = 0
+    async function getBalance(_token) {
+        let chain = $selectChain.chain
+        const web3Public = $rubicSDK.web3PublicService.getWeb3Public(chain.symbol)
+        
+        let bigNum
+        if(_token.address == NATIVE_TOKEN_ADDRESS){
+            bigNum = await web3Public.getBalance($storeWalletProvider.address)              
         }else{
-            amount = getAmount()
+            bigNum = await web3Public.getBalance($storeWalletProvider.address, _token.address)            
+        }
+        
+        let balance = bigNum.dividedBy(Math.pow(10, _token.decimals)).toNumber()
+        token = {..._token, balance: Number.isInteger(balance) ? balance : balance.toFixed(4)}
+    }
+    
+    $: {
+        if($storeWalletProvider){
+            if(!token.hasOwnProperty('balance')) getBalance(token)
         }
     }
 </script>
@@ -48,8 +59,8 @@
         <div class="text-sm font-medium">{token.symbol}</div>
         <div class="text-xs font-thin">{token.name}</div>
     </div>
-    {#if amount > 0}
-    <span class="text-white">{amount}</span>
+    {#if token.hasOwnProperty('balance') && token.balance > 0}
+    <span class="text-white">{token.balance}</span>
     {/if}
     <img src="/star.png" alt="icon image" width="24" height="24">
 </div>

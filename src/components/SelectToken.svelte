@@ -6,9 +6,9 @@
 
     function handleCancelToken() {
         if(fromTo == 'from')
-            $swapInfo.fromToken=''
+            $swapInfo.fromToken=null
         else
-            $swapInfo.toToken=''
+            $swapInfo.toToken=null
     }
 </script>
 
