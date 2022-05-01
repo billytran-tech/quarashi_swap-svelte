@@ -8,28 +8,6 @@
         $selectChain.chain=$swapInfo.fromChain
     }
 
-    async function getTrades(){
-        const blockchain = $swapInfo.fromChain.symbol
-        const trades = await $rubicSDK.instantTrades.calculateTrade(
-            {
-                blockchain,
-                address: $swapInfo.fromToken.address
-            },
-            $swapInfo.fromAmount,
-            $swapInfo.toToken.address
-        );
-        
-        trades.forEach(trade => {
-            console.log(trade.type);
-        });
-    }
-    
-    $: {
-        if($swapInfo.fromToken != null && $swapInfo.toToken != null){
-            getTrades()
-        }
-    }
-
 </script>
 
 <div class="flex justify-between items-center">
@@ -38,11 +16,15 @@
     {:else}
     <SelectToken token={$swapInfo.toToken} fromTo="to"/>
     {/if}
-    <input type="number" placeholder="0.0" value="0.0364689" class="bg-transparent text-right text-2xl text-gray-300 border-0 outline-0" disabled>
+    <input type="number" placeholder="" value="{$swapInfo.dex ? $swapInfo.dex.amount.toFixed(5) : ''}" class="bg-transparent text-right text-2xl text-gray-300 border-0 outline-0" disabled>
 </div>
 
 <div class="flex justify-between items-center p-2">
-    <div class="text-gray-200">Trade Via <span>Sushiswap</span></div>
-    <div class="text-gray-200">$0.0083</div>
+    {#if $swapInfo.dex}
+    <div class="text-gray-200">Trade Via <span>{$swapInfo.dex.name}</span></div>
+    <div class="text-gray-200">${$swapInfo.dex.price.toFixed(2)}</div>
+    {:else}
+    <div></div>
+    {/if}    
 </div>
 

@@ -4,6 +4,8 @@
     import TokenFrom from '../components/TokenFrom.svelte';
     import TokenTo from '../components/TokenTo.svelte';
     import DexList from '../components/DexList.svelte';
+    import ButtonGroup from '../components/ButtonGroup.svelte';
+    
     import { swapInfo } from '../stores.js'
     
 </script>
@@ -39,11 +41,13 @@
                     <TokenTo />
                 </div>
 
-                <div class="mt-10">
-                    <DexList />
-                </div>
+                {#if $swapInfo.dex && $swapInfo.dexes.length > 0}
+                    <div class="mt-10">                    
+                        <DexList />                                        
+                    </div>
+                {/if}
 
-                <div class="btn-connect-wallet w-full rounded-full px-6 py-3 text-center mt-10"><a href="#" >Connect Wallet</a></div>
+                <ButtonGroup />                
 
                 <TokensListModal />                
                 
@@ -74,15 +78,5 @@
         input[type=number]::-webkit-outer-spin-button { 
         -webkit-appearance: none; 
         margin: 0; 
-    }
-
-    .btn-connect-wallet {
-        color: white;
-        background-color: #262526;
-        border: none;
-    }
-
-    .btn-connect-wallet:hover {
-        background-color: #C921CD;    
-    }
+    }    
 </style>

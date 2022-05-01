@@ -22,6 +22,16 @@ export const swapInfo = writable(
         toToken: null,
         toAmount: 0,
         toPrice: 0,
-        dex: chains[0].dexes[0]
+        dexes: [],
+        dex: null,
+        status: 0,
+        isApproved: false,
+        isSwaped: false
     }
 )
+
+export const isLoading = writable(false)
+
+export const alert = writable('')
+
+export const isApproveSwap = writable(true)

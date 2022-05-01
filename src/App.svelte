@@ -1,6 +1,7 @@
 <script>
     import Header from './components/Header.svelte';
     import Footer from './components/Footer.svelte';
+    import Alert from './components/Alert.svelte'
     import { Router, Route } from 'svelte-routing';
     import Home from './routes/Home.svelte';
     import MyTrades from './routes/MyTrades.svelte';
@@ -39,6 +40,7 @@
 </script>
 
 <Router url="{url}">
+    <Alert />
     <div class="flex flex-col" style="min-height: 100vh;">
         <Header />
         <div class="flex flex-grow">

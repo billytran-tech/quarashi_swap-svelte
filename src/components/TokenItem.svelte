@@ -1,17 +1,20 @@
 <script>
     import { rubicSDK, selectChain, swapInfo, storeWalletProvider } from '../stores.js'
     import { NATIVE_TOKEN_ADDRESS } from '../constants/native-token-address';
+    import { getTrades } from '../common/utils';
 
     export let token
 
     async function handleSelectToken() {
         let price = await getPrice(token)
         token = {...token, price};
-        console.log(token)
+        
         if($selectChain.fromTo == 'from')
             $swapInfo.fromToken=token
         else
             $swapInfo.toToken=token
+
+        getTrades()
 
         document.getElementById("btn_modal_token_list_close").click();
     }

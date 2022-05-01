@@ -1,10 +1,16 @@
 <script>
     import { selectChain, swapInfo } from '../stores.js'
     import SelectToken from './SelectToken.svelte'
+    import { getTrades } from '../common/utils';
 
     function handleSelectToken(){
         $selectChain.fromTo='from'
         $selectChain.chain=$swapInfo.fromChain
+    }
+
+    function handleChange(e){
+        $swapInfo.fromAmount = Number(e.target.value)
+        getTrades()
     }
 
     $: {
@@ -27,7 +33,7 @@
     {:else}
     <SelectToken token={$swapInfo.fromToken} fromTo="from"/>
     {/if}
-    <input type="number" placeholder="0.0" bind:value={$swapInfo.fromAmount} class="bg-transparent text-right text-2xl text-gray-200 border-0 outline-0">
+    <input type="number" placeholder="Enter an amount" on:input={handleChange} class="bg-transparent text-right text-2xl text-gray-200 border-0 outline-0">
 </div>
 <div class="flex justify-between items-center p-2">
     {#if $swapInfo.fromToken != null && $swapInfo.fromToken.balance>0}

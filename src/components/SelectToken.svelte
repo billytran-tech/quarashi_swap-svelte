@@ -1,5 +1,6 @@
 <script>
-    import { selectChain, swapInfo } from '../stores.js'
+    import { swapInfo } from '../stores.js'
+    import { getTrades } from '../common/utils';
     
     export let token;
     export let fromTo;
@@ -9,6 +10,8 @@
             $swapInfo.fromToken=null
         else
             $swapInfo.toToken=null
+
+        getTrades()
     }
 </script>
 
