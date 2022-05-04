@@ -1,13 +1,30 @@
 <script>
     import TokensListModal from '../components/TokensListModal.svelte';
+    import TradeSuccessModal from '../components/TradeSuccessModal.svelte';
     import SelectChain from '../components/SelectChain.svelte';
     import TokenFrom from '../components/TokenFrom.svelte';
     import TokenTo from '../components/TokenTo.svelte';
     import DexList from '../components/DexList.svelte';
+    import CrossChain from '../components/CrossChain.svelte';  
     import ButtonGroup from '../components/ButtonGroup.svelte';
+    import { swapInfo, menu } from '../stores.js'
     
-    import { swapInfo } from '../stores.js'
-    
+    function switchFromTo(){
+        let chain = $swapInfo.fromChain
+        let token = $swapInfo.fromToken
+        $swapInfo.fromChain = $swapInfo.toChain
+        $swapInfo.fromToken = $swapInfo.toToken
+        $swapInfo. fromAmount = 0
+        $swapInfo.fromPrice = 0
+        $swapInfo.toChain = chain
+        $swapInfo.toToken = token
+        $swapInfo.toAmount = 0
+        $swapInfo.toPrice = 0
+        $swapInfo.dexes = []
+        $swapInfo.dex = null
+        $swapInfo.crossTrade =null
+        $swapInfo.status = 0
+    }
 </script>
 
 <div class="flex flex-grow">
@@ -19,12 +36,18 @@
                     <a href="#"><img src="/icon_slipppage_tolerance.png" alt="icon image" width="24" height="24"></a>
                 </div>
                 
-                <div class="flex justify-between items-center mt-5 px-5 py-3 net-section rounded-xl">
-                    <SelectChain  chain={$swapInfo.fromChain}/>
-                    <div class="rounded-full p-3" style="background: rgba(11, 11, 18, 0.8);">
-                        <img src="/net_exchange.png" alt="icon image" width="24" height="24">
+                <div class="grid grid-cols-3 mt-5 px-5 py-3 net-section rounded-xl">
+                    <div class="flex items-center">
+                        <SelectChain  chain={$swapInfo.fromChain}/>
+                    </div>                    
+                    <div class="flex justify-center">
+                        <div class="rounded-full p-2" style="background: rgba(11, 11, 18, 0.8); width: 38px">
+                            <img src="/net_exchange.png" alt="icon image" width="24" height="24">
+                        </div>
                     </div>
-                    <SelectChain  chain={$swapInfo.toChain}/>
+                    <div class="flex items-center flex-row-reverse">
+                        <SelectChain  chain={$swapInfo.toChain}/>
+                    </div>                    
                 </div>
                 
                 <div class="mt-10">
@@ -32,8 +55,8 @@
 
                     <div class="flex items-center my-5">
                         <div class="custom-divider"></div>
-                        <div class="rounded-full p-3" style="background: rgba(255, 255, 255, 0.1);">
-                            <a href="#"><img src="/coin_exchange.png" alt="icon image"></a>
+                        <div class="rounded-full p-2" style="background: rgba(255, 255, 255, 0.1);">
+                            <a href="#" on:click={switchFromTo}><img src="/coin_exchange.png" alt="icon image"></a>
                         </div>
                         <div class="custom-divider"></div>
                     </div>
@@ -41,16 +64,23 @@
                     <TokenTo />
                 </div>
 
-                {#if $swapInfo.dex && $swapInfo.dexes.length > 0}
-                    <div class="mt-10">                    
-                        <DexList />                                        
-                    </div>
-                {/if}
+                {#if $menu == 'swaps'}
+                    {#if $swapInfo.dex && $swapInfo.dexes.length > 0}
+                        <div class="mt-10">                    
+                            <DexList />                                        
+                        </div>
+                    {/if}
+                {:else}
+                    {#if $swapInfo.crossTrade}
+                        <div class="mt-10">                    
+                            <CrossChain />                                        
+                        </div>
+                    {/if}
+                {/if}                
 
-                <ButtonGroup />                
-
+                <ButtonGroup />
                 <TokensListModal />                
-                
+                <TradeSuccessModal />
             </div>
         </div>
     </div>

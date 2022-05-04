@@ -1,7 +1,7 @@
 <script>
-    import { rubicSDK, selectChain, swapInfo, storeWalletProvider } from '../stores.js'
+    import { rubicSDK, selectChain, swapInfo, storeWalletProvider, menu } from '../stores.js'
     import { NATIVE_TOKEN_ADDRESS } from '../constants/native-token-address';
-    import { getTrades } from '../common/utils';
+    import { getTrades, getCrossTrade } from '../common/utils';
 
     export let token
 
@@ -14,7 +14,8 @@
         else
             $swapInfo.toToken=token
 
-        getTrades()
+        if($menu == 'swaps') getTrades()
+        else getCrossTrade()
 
         document.getElementById("btn_modal_token_list_close").click();
     }
@@ -55,9 +56,7 @@
 </script>
 
 <div class="flex justify-between items-center gap-3 token-item p-1 rounded-lg" class:mt-5={token.id != 1} on:click="{handleSelectToken}">
-    <div class="p-2 rounded-full" style="background: rgba(255, 255, 255, 0.2);">
-        <img src="{'/token-logos/'+token.symbol+'.png'}" alt="icon image" width="24" height="24">
-    </div>
+    <img src="{'https://api.rubic.exchange/assets/'+token.chain+'/'+token.address+'/logo.png'}" alt="{token.symbol}" width="32" height="32">
     <div class="flex-col flex-grow text-white">
         <div class="text-sm font-medium">{token.symbol}</div>
         <div class="text-xs font-thin">{token.name}</div>

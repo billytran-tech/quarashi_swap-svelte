@@ -39,7 +39,7 @@ div {
   cursor: pointer;
   margin-right: 1.5rem;
   margin-left: 1.5rem;
-  margin-top: 8rem;
+  margin-top: 7rem;
   right: 0;
   display: flex;
   align-items: center;

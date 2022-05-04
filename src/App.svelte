@@ -35,7 +35,7 @@
             let updateConfiguration = {...configuration, walletProvider};
             await $rubicSDK.updateConfiguration(updateConfiguration);
         }
-    }    
+    }
     
 </script>
 

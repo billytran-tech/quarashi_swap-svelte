@@ -24,14 +24,11 @@ export const swapInfo = writable(
         toPrice: 0,
         dexes: [],
         dex: null,
-        status: 0,
-        isApproved: false,
-        isSwaped: false
+        crossTrade: null,
+        status: 0
     }
 )
 
 export const isLoading = writable(false)
-
 export const alert = writable('')
-
 export const isApproveSwap = writable(true)

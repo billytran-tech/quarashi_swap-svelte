@@ -6,6 +6,9 @@
         if($swapInfo.dexes[0].trade){
             if($swapInfo.dexes[0].type != $swapInfo.dex.type){
                 $swapInfo.dex = $swapInfo.dexes[0]
+                $swapInfo.toAmount = $swapInfo.dex.amount
+                $swapInfo.toPrice = $swapInfo.dex.price
+
                 let isApprove = await $swapInfo.dex.trade.needApprove()
                 if(isApprove) $swapInfo.status = 1
                 else $swapInfo.status = 2
@@ -32,7 +35,9 @@
             </div>
             <div class="flex flex-col">
                 <div class="text-right">${$swapInfo.dexes[0].price.toFixed(2)}</div>
+                {#if $swapInfo.dexes[0].gasFeeInEth > 0}
                 <div class="text-right mt-4">Est.gas fee {$swapInfo.dexes[0].gasFeeInEth.toFixed(5)}ETH ≈ ${$swapInfo.dexes[0].gasFeeInUsd.toFixed(2)}</div>
+                {/if}                
             </div>
         </div>
     {:else}

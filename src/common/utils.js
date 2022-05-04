@@ -9,10 +9,10 @@ export const getTrades = async () => {
     const blockchain = storeSwapInfo.fromChain.symbol
     let trades = []
     
-    storeIsLoading = true
-    isLoading.set(storeIsLoading)
-
     if(storeSwapInfo.fromToken != null && storeSwapInfo.toToken != null && storeSwapInfo.fromAmount>0){
+        storeIsLoading = true
+        isLoading.set(storeIsLoading)
+
         trades = await storeRubicSDK.instantTrades.calculateTrade(
             {
                 blockchain,
@@ -22,10 +22,6 @@ export const getTrades = async () => {
             storeSwapInfo.toToken.address
         );
 
-        /*trades.forEach(t => {
-            console.log(t.toTokenAmountMin.tokenAmount.toNumber())
-        })*/
-
         let dexes = []
         storeSwapInfo.fromChain.dexes.forEach(dex => {
             let trade = trades.find(t => t.type == dex.type);
@@ -33,10 +29,10 @@ export const getTrades = async () => {
                 name: dex.name,
                 type: dex.type,
                 trade: trade,
-                amount: trade ? trade.to.tokenAmount : 0,
-                price: trade ? trade.to.price*trade.to.tokenAmount : 0,
-                gasFeeInEth: trade ? trade.gasFeeInfo.gasFeeInEth.toNumber() : 9999,
-                gasFeeInUsd: trade ? trade.gasFeeInfo.gasFeeInUsd.toNumber() : 9999,
+                amount: trade ? trade.to.tokenAmount.toNumber() : 0,
+                price: trade ? trade.to.price.toNumber() * trade.to.tokenAmount.toNumber() : 0,
+                gasFeeInEth: trade ? (storeSwapInfo.fromChain.symbol == 'ETH' ? trade.gasFeeInfo.gasFeeInEth.toNumber() : 0) : 9999,
+                gasFeeInUsd: trade ? (storeSwapInfo.fromChain.symbol == 'ETH' ? trade.gasFeeInfo.gasFeeInUsd.toNumber() : 0) : 9999,
             })
         })
         
@@ -45,6 +41,10 @@ export const getTrades = async () => {
         storeSwapInfo.dex = dexes[0].trade ? dexes[0] : null
 
         if(storeSwapInfo.dex){
+            storeSwapInfo.toAmount = storeSwapInfo.dex.amount
+            storeSwapInfo.toPrice = storeSwapInfo.dex.price
+
+            console.log(storeSwapInfo.dex)
             let isApprove = await storeSwapInfo.dex.trade.needApprove()
             if(isApprove) storeSwapInfo.status = 1
             else storeSwapInfo.status = 2
@@ -52,7 +52,54 @@ export const getTrades = async () => {
 
         storeIsLoading = false
         isLoading.set(storeIsLoading)
-
         swapInfo.set(storeSwapInfo)        
+    }
+}
+
+export const getCrossTrade = async () => {
+    let storeSwapInfo = get(swapInfo)
+    let storeRubicSDK = get(rubicSDK)
+    let storeIsLoading = get(isLoading)
+
+    const blockchain = storeSwapInfo.fromChain.symbol
+        
+    if(storeSwapInfo.fromToken != null && storeSwapInfo.toToken != null && storeSwapInfo.fromAmount>0){
+        
+        storeIsLoading = true
+        isLoading.set(storeIsLoading)
+
+        let trade = await storeRubicSDK.crossChain.calculateTrade(
+            {
+                blockchain,
+                address: storeSwapInfo.fromToken.address
+            },
+            storeSwapInfo.fromAmount,
+            {
+                blockchain: storeSwapInfo.toChain.symbol,
+                address: storeSwapInfo.toToken.address
+            }
+        );
+
+        storeSwapInfo.crossTrade = trade
+        if(storeSwapInfo.crossTrade){
+            storeSwapInfo.toAmount = storeSwapInfo.crossTrade.to.tokenAmount.toNumber()
+            storeSwapInfo.toPrice = storeSwapInfo.crossTrade.to.tokenAmount.toNumber() * storeSwapInfo.crossTrade.to.price.toNumber()
+
+            if(storeSwapInfo.crossTrade.minMaxAmountsErrors.minAmount){
+                storeSwapInfo.status = 3            
+            }else{
+                if(storeSwapInfo.fromAmount > storeSwapInfo.fromToken.balance){
+                    storeSwapInfo.status = 4
+                }else{
+                    let isApprove = await storeSwapInfo.crossTrade.needApprove()
+                    if(isApprove) storeSwapInfo.status = 1
+                    else storeSwapInfo.status = 2
+                }
+            }
+        }                
+
+        storeIsLoading = false
+        isLoading.set(storeIsLoading)
+        swapInfo.set(storeSwapInfo)
     }
 }

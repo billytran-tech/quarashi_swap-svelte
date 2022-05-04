@@ -1,7 +1,7 @@
 <script>
-    import { selectChain, swapInfo } from '../stores.js'
+    import { selectChain, swapInfo, menu } from '../stores.js'
     import SelectToken from './SelectToken.svelte'
-    import { getTrades } from '../common/utils';
+    import { getTrades, getCrossTrade } from '../common/utils';
 
     function handleSelectToken(){
         $selectChain.fromTo='from'
@@ -10,7 +10,9 @@
 
     function handleChange(e){
         $swapInfo.fromAmount = Number(e.target.value)
-        getTrades()
+        
+        if($menu == 'swaps') getTrades()
+        else getCrossTrade()
     }
 
     $: {

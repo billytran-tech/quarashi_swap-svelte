@@ -1,8 +1,41 @@
 <script>
     import { Link } from 'svelte-routing';
     import ConnectWalletModal from './ConnectWalletModal.svelte';
-    import { menu, storeWalletProvider } from '../stores.js'
+    import { menu, storeWalletProvider, swapInfo } from '../stores.js'
+    import { chains } from '../constants/chains';
     
+    function onSwaps(){
+        $menu='swaps'
+        $swapInfo.fromChain = chains[0]
+        $swapInfo.fromToken = null
+        $swapInfo. fromAmount = 0
+        $swapInfo.fromPrice = 0
+        $swapInfo.toChain = chains[0]
+        $swapInfo.toToken = null
+        $swapInfo.toAmount = 0
+        $swapInfo.toPrice = 0
+        $swapInfo.dexes = []
+        $swapInfo.dex = null
+        $swapInfo.crossTrade =null
+        $swapInfo.status = 0
+    }
+
+    function onMultichain(){
+        $menu='multichain'
+        $swapInfo.fromChain = chains[0]
+        $swapInfo.fromToken = null
+        $swapInfo. fromAmount = 0
+        $swapInfo.fromPrice = 0
+        $swapInfo.toChain = chains[1]
+        $swapInfo.toToken = null
+        $swapInfo.toAmount = 0
+        $swapInfo.toPrice = 0
+        $swapInfo.dexes = []
+        $swapInfo.dex = null
+        $swapInfo.crossTrade =null
+        $swapInfo.status = 0
+    }
+
     function handleLogout() {
         $storeWalletProvider = null
     }
@@ -14,11 +47,11 @@
         <a href="/" class="normal-case text-xl text-white ml-4">QUARASHI</a>        
     </div>
     <div class="navbar-center hidden lg:flex">
-        <Link to="/" on:click={()=>$menu='swaps'} class="btn-primary rounded-full px-6 py-3 {$menu=='swaps' ? 'active' : ''}">Swaps</Link>
-        <Link to="/" on:click={()=>$menu='multichain'} class="btn-primary rounded-full px-6 py-3 ml-6 {$menu=='multichain' ? 'active' : ''}">Multi-Chain</Link>
+        <Link to="/" on:click={onSwaps} class="btn-primary rounded-full px-6 py-3 {$menu=='swaps' ? 'active' : ''}">Swaps</Link>
+        <Link to="/" on:click={onMultichain} class="btn-primary rounded-full px-6 py-3 ml-6 {$menu=='multichain' ? 'active' : ''}">Multi-Chain</Link>
     </div>
     <div class="navbar-end">
-        <Link to="/my-trades" class="btn-primary rounded-full px-6 py-3 {$menu=='my-trades' ? 'active' : ''}">My Trades</Link>
+        <!--<Link to="/my-trades" class="btn-primary rounded-full px-6 py-3 {$menu=='my-trades' ? 'active' : ''}">My Trades</Link>-->
         {#if $storeWalletProvider==null}
         <label for="modal-connect-wallet" class="btn-secondary rounded-full px-6 py-3 ml-6">Connect Wallet</label>
         {:else}
