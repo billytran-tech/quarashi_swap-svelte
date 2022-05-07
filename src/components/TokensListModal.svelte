@@ -31,7 +31,7 @@
                     {/each} 
                 </div>
             </div>
-            <div class="w-3/5 py-5 list-coins">
+            <div class="w-3/5 py-5 list-coins" style="overflow-y: auto; height: 390px">
                 {#each chain.tokens as token}
                 <TokenItem {token} />
                 {/each}

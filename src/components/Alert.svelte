@@ -4,7 +4,7 @@
   import { alert } from '../stores.js'
   import { fly } from 'svelte/transition'
 
-  export let ms = 3000
+  export let ms = 5000
   let visible
   let timeout
 

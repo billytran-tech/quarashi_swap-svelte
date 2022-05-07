@@ -15,7 +15,7 @@
     {:else}
     <SelectToken token={$swapInfo.toToken} fromTo="to"/>
     {/if}
-    <input type="number" placeholder="" value="{$swapInfo.toAmount > 0 ? $swapInfo.toAmount.toFixed(5) : ''}" class="bg-transparent text-right text-2xl text-gray-300 border-0 outline-0" disabled>
+    <input type="number" placeholder="" id="to_amount" value="{$swapInfo.toAmount > 0 ? $swapInfo.toAmount.toFixed(5) : ''}" class="bg-transparent text-right text-2xl text-gray-300 border-0 outline-0" disabled>
 </div>
 
 <div class="flex justify-between items-center p-2">

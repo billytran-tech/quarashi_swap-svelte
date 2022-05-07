@@ -12,7 +12,7 @@
 
     if(!$rubicSDK){
         initRubicSDK()
-        initConnectWallet()
+        //initConnectWallet()
     }
 
     async function initRubicSDK() {
@@ -20,7 +20,7 @@
         $rubicSDK = await RubicSDK.SDK.createSDK(configuration);
     }
 
-    async function initConnectWallet() {
+    /*async function initConnectWallet() {
         if(window.ethereum.isConnected()){
             console.log(window.ethereum)
             const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
@@ -35,7 +35,7 @@
             let updateConfiguration = {...configuration, walletProvider};
             await $rubicSDK.updateConfiguration(updateConfiguration);
         }
-    }
+    }*/
     
 </script>
 

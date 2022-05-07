@@ -11,6 +11,11 @@
         else
             $swapInfo.toToken=null
 
+        $swapInfo.dexes = []
+        $swapInfo.dex = null
+        $swapInfo.crossTrade = null
+        $swapInfo.status = 0        
+
         if($menu == 'swaps') getTrades()
         else getCrossTrade()
     }

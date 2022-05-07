@@ -15,6 +15,11 @@
         else getCrossTrade()
     }
 
+    function handleMax(){
+        $swapInfo.fromAmount = $swapInfo.fromToken.balance
+        document.getElementById("from_amount").value = $swapInfo.fromToken.balance
+    }
+
     $: {
         if($swapInfo.fromToken == null){
             $swapInfo.fromPrice = 0
@@ -35,11 +40,11 @@
     {:else}
     <SelectToken token={$swapInfo.fromToken} fromTo="from"/>
     {/if}
-    <input type="number" placeholder="Enter an amount" on:input={handleChange} class="bg-transparent text-right text-2xl text-gray-200 border-0 outline-0">
+    <input type="number" id="from_amount" placeholder="Enter an amount" on:input={handleChange} class="bg-transparent text-right text-2xl text-gray-200 border-0 outline-0">
 </div>
 <div class="flex justify-between items-center p-2">
     {#if $swapInfo.fromToken != null && $swapInfo.fromToken.balance>0}
-    <div class="text-gray-200">You have <span>{$swapInfo.fromToken.balance}</span>&nbsp;&nbsp;<span style="color:#C921CD">MAX</span></div>
+    <div class="text-gray-200">You have <span>{$swapInfo.fromToken.balance}</span>&nbsp;&nbsp;<span style="color: #C921CD; cursor: pointer;" on:click={handleMax}>MAX</span></div>
     {:else}
     <div></div>
     {/if}

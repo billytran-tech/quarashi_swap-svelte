@@ -55,7 +55,7 @@
     }
 </script>
 
-<div class="flex justify-between items-center gap-3 token-item p-1 rounded-lg" class:mt-5={token.id != 1} on:click="{handleSelectToken}">
+<div class="flex justify-between items-center gap-3 token-item p-2 rounded-lg" class:mt-5={token.id != 1} on:click="{handleSelectToken}">
     <img src="{'https://api.rubic.exchange/assets/'+token.chain+'/'+token.address+'/logo.png'}" alt="{token.symbol}" width="32" height="32">
     <div class="flex-col flex-grow text-white">
         <div class="text-sm font-medium">{token.symbol}</div>

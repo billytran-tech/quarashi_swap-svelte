@@ -1,5 +1,5 @@
 <script>
-    import { storeWalletProvider, rubicSDK } from '../stores.js'
+    import { storeWalletProvider, rubicSDK, alert } from '../stores.js'
     import { configuration } from '../constants/rpc-providers';
 
     export let wallet
@@ -8,9 +8,8 @@
 
     async function connectWallet(wallet) {
         if (typeof window.ethereum === 'undefined') {
-            window.toastProvider.addMessage('Metamask is not installed', {
-                variant: 'failure'
-            });
+            $alert = 'Metamask is not installed'
+            document.getElementById("btn_modal_connect_wallet_close").click();
             return;
         }
 

@@ -53,10 +53,10 @@
         });
     }
 
-    window.ethereum.on('chainChanged', (chainId) => {
+    window.ethereum ? window.ethereum.on('chainChanged', (chainId) => {
         $storeWalletProvider.chainId = chainId 
         updateRubicSDK()       
-    });
+    }) : {};
 
     async function updateRubicSDK(){
         const walletProvider = $storeWalletProvider
