@@ -1492,6 +1492,694 @@ export const chains = [
                 symbol: 'JENN',
                 address: '0x2f459dd7cbcc9d8323621f6fb430cd0555411e7b',
                 decimals: 18
+            },
+            { 
+                id: 21,
+                name: 'Immortl',
+                chain: 'harmony',
+                symbol: 'IMRTL',
+                address: '0x550d9923693998a6fe20801abe3f1a78e0d75089',
+                decimals: 18
+            },
+            { 
+                id: 22,
+                name: 'HarmonApe',
+                chain: 'harmony',
+                symbol: 'APE',
+                address: '0xd3a50c0dce15c12fe64941ffd2b864e887c9b9e1',
+                decimals: 9
+            },
+            { 
+                id: 23,
+                name: 'Harmony Play',
+                chain: 'harmony',
+                symbol: 'HPLAY',
+                address: '0x66cf8375fd083e7d103d69378e9af20f1b46dc59',
+                decimals: 18
+            },
+            { 
+                id: 24,
+                name: 'Curve DAO Token',
+                chain: 'harmony',
+                symbol: '1CRV',
+                address: '0x352cd428efd6f31b5cae636928b7b84149cf369f',
+                decimals: 18
+            },
+            { 
+                id: 25,
+                name: 'Cougar',
+                chain: 'harmony',
+                symbol: 'CGS',
+                address: '0x6cc35220349c444c39b8e26b359757739aaec952',
+                decimals: 18
+            },
+            { 
+                id: 26,
+                name: 'Staked WAGMI',
+                chain: 'harmony',
+                symbol: 'sWAGMI',
+                address: '0xf38593388079f7f5130d605e38abf6090d981ec2',
+                decimals: 9
+            },
+            { 
+                id: 27,
+                name: 'MaggotToken',
+                chain: 'harmony',
+                symbol: '1MAGGOT',
+                address: '0xbfd4f1699b83edba1106b6e224b7ac599a40be1f',
+                decimals: 18
+            },
+            { 
+                id: 28,
+                name: 'Telcoin',
+                chain: 'harmony',
+                symbol: '1TEL',
+                address: '0x50ae1aba372b836523c982d8ce88e89aa8a92863',
+                decimals: 2
+            },
+            { 
+                id: 29,
+                name: 'Tether USD Token',
+                chain: 'harmony',
+                symbol: 'bscUSDT',
+                address: '0x9a89d0e1b051640c6704dde4df881f73adfef39a',
+                decimals: 18
+            },
+            { 
+                id: 30,
+                name: 'MochiSwap Token',
+                chain: 'harmony',
+                symbol: 'hMOCHI',
+                address: '0x0dd740db89b9fda3baadf7396ddad702b6e8d6f5',
+                decimals: 18
+            },
+            { 
+                id: 31,
+                name: 'Wrapped LUNA Token',
+                chain: 'harmony',
+                symbol: 'LUNA',
+                address: '0x95ce547d730519a90def30d647f37d9e5359b6ae',
+                decimals: 18
+            },
+            { 
+                id: 32,
+                name: 'MAI',
+                chain: 'harmony',
+                symbol: 'MAI',
+                address: '0x3f56e0c36d275367b8c502090edf38289b3dea0d',
+                decimals: 18
+            },
+            { 
+                id: 33,
+                name: 'OpenSwapX Token',
+                chain: 'harmony',
+                symbol: 'OpenX',
+                address: '0x01a4b054110d57069c1658afbc46730529a3e326',
+                decimals: 18
+            },
+            { 
+                id: 33,
+                name: 'OneBUSD',
+                chain: 'harmony',
+                symbol: '1BUSD',
+                address: '0x0e80905676226159cc3ff62b1876c907c91f7395',
+                decimals: 18
+            },
+            { 
+                id: 34,
+                name: 'Cream',
+                chain: 'harmony',
+                symbol: '1CREAM',
+                address: '0x5c99f47e749d2fb9f6002a2945df5ea3f7162dfe',
+                decimals: 18
+            },
+            { 
+                id: 35,
+                name: 'OneDAI',
+                chain: 'harmony',
+                symbol: '1DAI',
+                address: '0xc27255d7805fc79e4616d5cd50d6f4464aea75a3',
+                decimals: 18
+            },
+            { 
+                id: 36,
+                name: 'OneETH',
+                chain: 'harmony',
+                symbol: '1ETH',
+                address: '0x1e120b3b4af96e7f394ecaf84375b1c661830013',
+                decimals: 18
+            },
+            { 
+                id: 37,
+                name: 'OneChainLink',
+                chain: 'harmony',
+                symbol: '1LINK',
+                address: '0x2c6e26b2fad89bc52d043e78e3d980a08af0ce88',
+                decimals: 18
+            },
+            { 
+                id: 38,
+                name: 'OneMIM',
+                chain: 'harmony',
+                symbol: '1MIM',
+                address: '0x9f952fc002d16d672f49387a83aeb968a276d6f1',
+                decimals: 18
+            },
+            /*{ 
+                id: 39,
+                name: 'Opacity',
+                chain: 'harmony',
+                symbol: '1OPCT',
+                address: '',
+                decimals: 0
+            },*/
+            { 
+                id: 40,
+                name: 'OneUSDC',
+                chain: 'harmony',
+                symbol: '1USDC',
+                address: '0x33b465b61ebb322e6336437b2624f705a34a0df0',
+                decimals: 18
+            },
+            { 
+                id: 41,
+                name: 'OneUSDT',
+                chain: 'harmony',
+                symbol: '1USDT',
+                address: '0x12f839b098d1446ba9b25c4f6f7ef49cc1846ded',
+                decimals: 18
+            },
+            { 
+                id: 42,
+                name: 'OneUST',
+                chain: 'harmony',
+                symbol: '1UST',
+                address: '0x12b7146cc70f2f1422b3b11b116f10f1925d256a',
+                decimals: 18
+            },
+            { 
+                id: 43,
+                name: 'Viper',
+                chain: 'harmony',
+                symbol: '1VIPER',
+                address: '0x7e080699d0f306dbae458b13ea6fa8bfd0efe752',
+                decimals: 18
+            },
+            { 
+                id: 44,
+                name: 'xSUSHI',
+                chain: 'harmony',
+                symbol: '1xSUSHI',
+                address: '0xa7a22299918828d791240f9ec310c2e066592053',
+                decimals: 18
+            },
+            { 
+                id: 45,
+                name: 'Cardano Token',
+                chain: 'harmony',
+                symbol: 'ADA',
+                address: '0x3ee2200efb3400fabb9aacf31297cbdd1d435d47',
+                decimals: 18
+            },
+            { 
+                id: 46,
+                name: 'Alpaca',
+                chain: 'harmony',
+                symbol: 'ALPACA',
+                address: '0x8f0528ce5ef7b51152a59745befdd91d97091d2f',
+                decimals: 18
+            },
+            { 
+                id: 47,
+                name: 'Ankr',
+                chain: 'harmony',
+                symbol: 'ANKR',
+                address: '0xf307910a4c7bbc79691fd374889b36d8531b08e3',
+                decimals: 18
+            },
+            { 
+                id: 48,
+                name: 'ANY Bitcoin',
+                chain: 'harmony',
+                symbol: 'anyBTC',
+                address: '0x03732a1b4297ec285999402a9129cfad62a65463',
+                decimals: 8
+            },
+            { 
+                id: 49,
+                name: 'Bakery Token',
+                chain: 'harmony',
+                symbol: 'BAKE',
+                address: '0xe02df9e3e622debdd69fb838bb799e3f168902c5',
+                decimals: 18
+            },
+            { 
+                id: 50,
+                name: 'Band Protocol Token',
+                chain: 'harmony',
+                symbol: 'BAND',
+                address: '0xad6caeb32cd2c308980a548bd0bc5aa4306c6c18',
+                decimals: 18
+            },
+            { 
+                id: 51,
+                name: 'Bitcoin Cash Token',
+                chain: 'harmony',
+                symbol: 'BCH',
+                address: '0x8ff795a6f4d97e7887c79bea79aba5cc76444adf',
+                decimals: 18
+            },
+            { 
+                id: 52,
+                name: 'beefy.finance',
+                chain: 'harmony',
+                symbol: 'BIFI',
+                address: '0xca3f508b8e4dd382ee878a314789373d80a5190a',
+                decimals: 18
+            },
+            { 
+                id: 53,
+                name: 'Boomers',
+                chain: 'harmony',
+                symbol: 'BOOM',
+                address: '0x495500b582ab72ad47eb2d301469ce799bddf9e4',
+                decimals: 18
+            },
+            { 
+                id: 54,
+                name: 'Cosmos Token',
+                chain: 'harmony',
+                symbol: 'bscATOM',
+                address: '0xd6bad903e550822d51073afb79581bf5aae9243f',
+                decimals: 18
+            },
+            { 
+                id: 55,
+                name: 'PancakeSwap Token',
+                chain: 'harmony',
+                symbol: 'bscCAKE',
+                address: '0x3e9d32580b0bf3ae72afcbebc68710d2fd9a18f0',
+                decimals: 18
+            },
+            { 
+                id: 56,
+                name: 'COBRA',
+                chain: 'harmony',
+                symbol: 'bscCOBRA',
+                address: '0x3aa9470bdf720d7ff3d3fb78231803431970a329',
+                decimals: 18
+            },
+            { 
+                id: 57,
+                name: 'Dai Token',
+                chain: 'harmony',
+                symbol: 'bscDAI',
+                address: '0x1d374ed0700a0ad3cd4945d66a5b1e08e5db20a8',
+                decimals: 18
+            },
+            { 
+                id: 58,
+                name: 'Polkadot Token',
+                chain: 'harmony',
+                symbol: 'bscDOT',
+                address: '0x08cb2917245bbe75c8c9c6dc4a7b3765dae02b31',
+                decimals: 18
+            },
+            { 
+                id: 59,
+                name: 'Ellipsis',
+                chain: 'harmony',
+                symbol: 'bscEPS',
+                address: '0x4261b6a6e3ca6d186c0fe7d0510e707aaf30a42b',
+                decimals: 18
+            },
+            { 
+                id: 60,
+                name: 'Ethereum Token',
+                chain: 'harmony',
+                symbol: 'bscETH',
+                address: '0x783ee3e955832a3d52ca4050c4c251731c156020',
+                decimals: 18
+            },
+            { 
+                id: 61,
+                name: 'Venus',
+                chain: 'harmony',
+                symbol: 'bscXVS',
+                address: '0x04f308c988ec1c5a4e4a99d3d2a5b8f4287260bd',
+                decimals: 18
+            },
+            { 
+                id: 62,
+                name: 'Zilliqa',
+                chain: 'harmony',
+                symbol: 'bscZIL',
+                address: '0x0341d02c0fd5439576742750e6f2a2c0993a520b',
+                decimals: 12
+            },
+            { 
+                id: 63,
+                name: 'BTCB Token',
+                chain: 'harmony',
+                symbol: 'BTCB',
+                address: '0x6ce8da28e2f864420840cf74474eff5fd80e65b8',
+                decimals: 18
+            },
+            { 
+                id: 64,
+                name: 'Bunny Token',
+                chain: 'harmony',
+                symbol: 'BUNNY',
+                address: '0xc9849e6fdb743d08faee3e34dd2d1bc69ea11a51',
+                decimals: 18
+            },
+            { 
+                id: 65,
+                name: 'BUSD Token',
+                chain: 'harmony',
+                symbol: 'BUSD',
+                address: '0xe9e7cea3dedca5984780bafc599bd69add087d56',
+                decimals: 18
+            },
+            { 
+                id: 66,
+                name: 'Pancake Token',
+                chain: 'harmony',
+                symbol: 'CAKE',
+                address: '0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82',
+                decimals: 18
+            },
+            { 
+                id: 67,
+                name: 'COBRA',
+                chain: 'harmony',
+                symbol: 'COBRA',
+                address: '0x6d88599555beda404f8df2b9484e867e7d03eddf',
+                decimals: 18
+            },
+            { 
+                id: 68,
+                name: 'Piggybankone',
+                chain: 'harmony',
+                symbol: 'COINK',
+                address: '0x4970417a897cc7ae812b9b8db34bb44833c26739',
+                decimals: 18
+            },
+            { 
+                id: 69,
+                name: 'Cream',
+                chain: 'harmony',
+                symbol: 'CREAM',
+                address: '0xd4cb328a82bdf5f03eb737f37fa6b370aef3e888',
+                decimals: 18
+            },
+            { 
+                id: 70,
+                name: 'Credit',
+                chain: 'harmony',
+                symbol: 'CREDIT',
+                address: '0xdfb01a88d1e6099b42c9bae38f8070027143b850',
+                decimals: 18
+            },
+            { 
+                id: 71,
+                name: 'Dai Token',
+                chain: 'harmony',
+                symbol: 'DAI',
+                address: '0x1af3f329e8be154074d8769d1ffa4ee058b1dbc3',
+                decimals: 18
+            },
+            { 
+                id: 72,
+                name: 'Polkadot Token',
+                chain: 'harmony',
+                symbol: 'DOT',
+                address: '0x7083609fce4d1d8dc0c979aab8c869ea2c873402',
+                decimals: 18
+            },
+            { 
+                id: 73,
+                name: 'EOS Token',
+                chain: 'harmony',
+                symbol: 'EOS',
+                address: '0x6b043332090a6be81de1503949cfc8bac2ca1c33',
+                decimals: 18
+            },
+            { 
+                id: 74,
+                name: 'Ellipsis',
+                chain: 'harmony',
+                symbol: 'EPS',
+                address: '0xa7f552078dcc247c2684336020c03648500c6d9f',
+                decimals: 18
+            },
+            { 
+                id: 75,
+                name: 'Ethereum Token',
+                chain: 'harmony',
+                symbol: 'ETH',
+                address: '0x2170ed0880ac9a755fd29b2688956bd959f933f8',
+                decimals: 18
+            },
+            { 
+                id: 76,
+                name: 'Minbes Token',
+                chain: 'harmony',
+                symbol: 'EUSK',
+                address: '0x85a1dd919cd605aa2ead4b01ff1190504bcab609',
+                decimals: 18
+            },
+            { 
+                id: 77,
+                name: 'Follow ME',
+                chain: 'harmony',
+                symbol: 'FM',
+                address: '0x03943c3ef00d92e130185cebc0bcc435def2cc94',
+                decimals: 18
+            },
+            { 
+                id: 78,
+                name: 'Fraterium',
+                chain: 'harmony',
+                symbol: 'FRATE',
+                address: '0x5305d2fcfc9981c4518c498194df493968d1d822',
+                decimals: 18
+            },
+            { 
+                id: 79,
+                name: 'GameToken',
+                chain: 'harmony',
+                symbol: 'GAME',
+                address: '0x491614c6d1a7cc8b0a3ed0bbdecd35a0110c11e6',
+                decimals: 18
+            },
+            { 
+                id: 80,
+                name: 'Ikura Token',
+                chain: 'harmony',
+                symbol: 'Ikura',
+                address: '0x40d2f81bd135b5282cb2aa18f19cf7098079d012',
+                decimals: 9
+            },
+            { 
+                id: 81,
+                name: 'Kuro Shiba',
+                chain: 'harmony',
+                symbol: 'KURO',
+                address: '0x3e018675c0ef63eb361b9ef4bfea3a3294c74c7b',
+                decimals: 9
+            },
+            { 
+                id: 82,
+                name: 'LAZR',
+                chain: 'harmony',
+                symbol: 'LAZR',
+                address: '0xed2a4e1577f7c90d84915250278b685bd6e498b3',
+                decimals: 18
+            },
+            { 
+                id: 83,
+                name: 'Let\'s Fucking Go Token',
+                chain: 'harmony',
+                symbol: 'LFGT',
+                address: '0x5415b30fc46317ef494fa96d755350437ae15ac9',
+                decimals: 18
+            },
+            { 
+                id: 84,
+                name: 'ChainLink Token',
+                chain: 'harmony',
+                symbol: 'LINK',
+                address: '0xf8a0bf9cf54bb92f17374d9e9a321e6a111a51bd',
+                decimals: 18
+            },
+            { 
+                id: 85,
+                name: 'Logecoin',
+                chain: 'harmony',
+                symbol: 'LOGE',
+                address: '0x1c0869a9ee9e866288fd4a62342bfe8941dacf94',
+                decimals: 18
+            },
+            { 
+                id: 86,
+                name: 'Litecoin Token',
+                chain: 'harmony',
+                symbol: 'LTC',
+                address: '0x4338665cbb7b2485a8855a139b75d5e34ab0db94',
+                decimals: 18
+            },
+            { 
+                id: 87,
+                name: 'Ontology Token',
+                chain: 'harmony',
+                symbol: 'ONT',
+                address: '0xfd7b3a77848f1c2d67e05e54d78d174a0c850335',
+                decimals: 18
+            },
+            { 
+                id: 88,
+                name: 'RAVE',
+                chain: 'harmony',
+                symbol: 'RAVE',
+                address: '0xf9f0724ceb8671390bc422003628cb230d513702',
+                decimals: 9
+            },
+            { 
+                id: 89,
+                name: 'Seahorse',
+                chain: 'harmony',
+                symbol: 'SEAHORSE',
+                address: '0x54b3cc870576b2059f464929ae52196719631eac',
+                decimals: 18
+            },
+            { 
+                id: 90,
+                name: 'Swipe',
+                chain: 'harmony',
+                symbol: 'SXP',
+                address: '0x47bead2563dcbf3bf2c9407fea4dc236faba485a',
+                decimals: 18
+            },
+            { 
+                id: 91,
+                name: 'Trust Wallet',
+                chain: 'harmony',
+                symbol: 'TWT',
+                address: '0x4b0f1812e5df2a09796481ff14017e6005508003',
+                decimals: 18
+            },
+            { 
+                id: 92,
+                name: 'USDC Token',
+                chain: 'harmony',
+                symbol: 'USDC',
+                address: '0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d',
+                decimals: 6
+            },
+            { 
+                id: 93,
+                name: 'Tether USD',
+                chain: 'harmony',
+                symbol: 'USDT',
+                address: '0x55d398326f99059ff775485246999027b3197955',
+                decimals: 6
+            },
+            { 
+                id: 94,
+                name: 'Viper',
+                chain: 'harmony',
+                symbol: 'VIPER',
+                address: '0x11f477ae5f42335928fc94601a8a81ec77b27b2b',
+                decimals: 18
+            },
+            { 
+                id: 95,
+                name: 'Wrapped BNB',
+                chain: 'harmony',
+                symbol: 'WBNB',
+                address: '0xae13d989dac2f0debff460ac112a837c89baa7cd',
+                decimals: 18
+            },
+            { 
+                id: 96,
+                name: 'Wrapped BTC',
+                chain: 'harmony',
+                symbol: 'WBTC',
+                address: '0x6c4387c4f570aa8cadcaffc5e73ecb3d0f8fc593',
+                decimals: 18
+            },
+            { 
+                id: 97,
+                name: 'Wrapped ONE',
+                chain: 'harmony',
+                symbol: 'WONE',
+                address: '0x7466d7d0c21fa05f32f5a0fa27e12bdc06348ce2',
+                decimals: 18
+            },
+            { 
+                id: 98,
+                name: 'Wrapped sWAGMI',
+                chain: 'harmony',
+                symbol: 'wsWAGMI',
+                address: '0xbb948620fa9cd554ef9a331b13edea9b181f9d45',
+                decimals: 18
+            },
+            { 
+                id: 99,
+                name: 'xCOBRA',
+                chain: 'harmony',
+                symbol: 'xCOBRA',
+                address: '0x45f785581e0787d3c0c62676abc6f17783e021f0',
+                decimals: 18
+            },
+            { 
+                id: 100,
+                name: 'XRP Token',
+                chain: 'harmony',
+                symbol: 'XRP',
+                address: '0x1d2f0da169ceb9fc7b3144628db156f3f6c60dbe',
+                decimals: 18
+            },
+            { 
+                id: 101,
+                name: 'Tezos Token',
+                chain: 'harmony',
+                symbol: 'XTZ',
+                address: '0x16939ef78684453bfdfb47825f8a5f714f12623a',
+                decimals: 18
+            },
+            { 
+                id: 102,
+                name: 'xVIPER',
+                chain: 'harmony',
+                symbol: 'xVIPER',
+                address: '0x98b792bd73e10cf96b9f7b3a34bacdce06349e3b',
+                decimals: 18
+            },
+            { 
+                id: 103,
+                name: 'Venus',
+                chain: 'harmony',
+                symbol: 'XVS',
+                address: '0xcf6bb5389c92bdda8a3747ddb454cb7a64626c63',
+                decimals: 18
+            },
+            { 
+                id: 104,
+                name: 'Yang',
+                chain: 'harmony',
+                symbol: 'YANG',
+                address: '0x340042552d19211795dbe55d84fa2e63bc49b890',
+                decimals: 18
+            },
+            { 
+                id: 105,
+                name: 'Yin',
+                chain: 'harmony',
+                symbol: 'YIN',
+                address: '0xe59aa7f9e91b4cc6c25d3542cecb851e0316138c',
+                decimals: 18
             }
         ],
         dexes: [
@@ -1542,6 +2230,414 @@ export const chains = [
                 symbol: 'USDT',
                 address: '0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9',
                 decimals: 6
+            },
+            /*{ 
+                id: 4,
+                name: 'MAGIC',
+                chain: 'arbitrum',
+                symbol: 'MAGIC',
+                address: '',
+                decimals: 0
+            },*/
+            { 
+                id: 5,
+                name: 'Dai Stablecoin',
+                chain: 'arbitrum',
+                symbol: 'DAI',
+                address: '0xda10009cbd5d07dd0cecc66161fc93d7c9000da1',
+                decimals: 18
+            },
+            { 
+                id: 6,
+                name: 'SushiToken',
+                chain: 'arbitrum',
+                symbol: 'SUSHI',
+                address: '0xd4d42f0b6def4ce0383636770ef773390d85c61a',
+                decimals: 18
+            },
+            { 
+                id: 7,
+                name: 'Uniswap',
+                chain: 'arbitrum',
+                symbol: 'UNI',
+                address: '0xfa7f8980b0f1e64a2062791cc3b0871572f1f7f0',
+                decimals: 18
+            },
+            { 
+                id: 8,
+                name: 'ChainLink Token',
+                chain: 'arbitrum',
+                symbol: 'LINK',
+                address: '0xf97f4df75117a78c1a5a0dbb814af92458539fb4',
+                decimals: 18
+            },
+            /*{ 
+                id: 9,
+                name: 'beefy.finance',
+                chain: 'arbitrum',
+                symbol: 'BIFI',
+                address: '',
+                decimals: 0
+            },*/
+            { 
+                id: 10,
+                name: 'GMX',
+                chain: 'arbitrum',
+                symbol: 'GMX',
+                address: '0xfc5a1a6eb076a2c7ad06ed22c90d7e710e35ad0a',
+                decimals: 18
+            },
+            /*{ 
+                id: 11,
+                name: 'Alchemy',
+                chain: 'arbitrum',
+                symbol: 'ALCH',
+                address: '',
+                decimals: 0
+            },*/
+            { 
+                id: 12,
+                name: 'Badger',
+                chain: 'arbitrum',
+                symbol: 'BADGER',
+                address: '0xbfa641051ba0a0ad1b0acf549a89536a0d76472e',
+                decimals: 18
+            },
+            { 
+                id: 13,
+                name: 'Balancer',
+                chain: 'arbitrum',
+                symbol: 'BAL',
+                address: '0x040d1edc9569d4bab2d15287dc5a4f10f56a56b8',
+                decimals: 18
+            },
+            { 
+                id: 14,
+                name: 'BamBridge Governance Token',
+                chain: 'arbitrum',
+                symbol: 'BOND',
+                address: '0x0d81e50bc677fa67341c44d7eaa9228dee64a4e1',
+                decimals: 18
+            },
+            { 
+                id: 15,
+                name: 'Cap',
+                chain: 'arbitrum',
+                symbol: 'CAP',
+                address: '0x031d35296154279dc1984dcd93e392b1f946737b',
+                decimals: 18
+            },
+            /*{ 
+                id: 16,
+                name: 'CelerToken',
+                chain: 'arbitrum',
+                symbol: 'CELR',
+                address: '',
+                decimals: 0
+            },*/
+            { 
+                id: 17,
+                name: 'Compound',
+                chain: 'arbitrum',
+                symbol: 'COMP',
+                address: '0x354a6da3fcde098f8389cad84b0182725c6c91de',
+                decimals: 18
+            },
+            { 
+                id: 18,
+                name: 'Cream',
+                chain: 'arbitrum',
+                symbol: 'CREAM',
+                address: '0xf4d48ce3ee1ac3651998971541badbb9a14d7234',
+                decimals: 18
+            },
+            { 
+                id: 19,
+                name: 'Curve DAO Token',
+                chain: 'arbitrum',
+                symbol: 'CRV',
+                address: '0x11cdb42b0eb46d95f990bedd4695a6e3fa034978',
+                decimals: 18
+            },
+            { 
+                id: 20,
+                name: 'DEFI Top 5 Tokens Index',
+                chain: 'arbitrum',
+                symbol: 'DEFI5',
+                address: '0xdeba25af35e4097146d7629055e0ec3c71706324',
+                decimals: 18
+            },
+            { 
+                id: 21,
+                name: 'DEGEN Index',
+                chain: 'arbitrum',
+                symbol: 'DEGEN',
+                address: '0xae6e3540e97b0b9ea8797b157b510e133afb6282',
+                decimals: 18
+            },
+            { 
+                id: 22,
+                name: 'dHedge DAO Token',
+                chain: 'arbitrum',
+                symbol: 'DHT',
+                address: '0x8038f3c971414fd1fc220ba727f2d4a0fc98cb65',
+                decimals: 18
+            },
+            { 
+                id: 23,
+                name: 'DODO bird',
+                chain: 'arbitrum',
+                symbol: 'DODO',
+                address: '0x69eb4fa4a2fbd498c257c57ea8b7655a2559a581',
+                decimals: 18
+            },
+            { 
+                id: 24,
+                name: 'DXdao',
+                chain: 'arbitrum',
+                symbol: 'DXD',
+                address: '0xc3ae0333f0f34aa734d5493276223d95b8f9cb37',
+                decimals: 18
+            },
+            /*{ 
+                id: 25,
+                name: 'dForce EUR',
+                chain: 'arbitrum',
+                symbol: 'EUX',
+                address: '',
+                decimals: 0
+            },*/
+            { 
+                id: 26,
+                name: 'Fuse Token',
+                chain: 'arbitrum',
+                symbol: 'FUSE',
+                address: '0xbdef0e9ef12e689f366fe494a7a7d0dad25d9286',
+                decimals: 18
+            },
+            { 
+                id: 27,
+                name: 'Gnosis Token',
+                chain: 'arbitrum',
+                symbol: 'GNO',
+                address: '0xa0b862f60edef4452f25b4160f177db44deb6cf1',
+                decimals: 18
+            },
+            { 
+                id: 28,
+                name: 'Graph Token',
+                chain: 'arbitrum',
+                symbol: 'GRT',
+                address: '0x23a941036ae778ac51ab04cea08ed6e2fe103614',
+                decimals: 18
+            },
+            /*{ 
+                id: 29,
+                name: 'QIAN governance token',
+                chain: 'arbitrum',
+                symbol: 'KUN',
+                address: '',
+                decimals: 0
+            },*/
+            { 
+                id: 30,
+                name: 'Land',
+                chain: 'arbitrum',
+                symbol: 'LAND',
+                address: '0x3cd1833ce959e087d0ef0cb45ed06bffe60f23ba',
+                decimals: 18
+            },
+            { 
+                id: 31,
+                name: 'LoopringCoin V2',
+                chain: 'arbitrum',
+                symbol: 'LRC',
+                address: '0x46d0ce7de6247b0a95f67b43b589b4041bae7fbe',
+                decimals: 18
+            },
+            { 
+                id: 32,
+                name: 'MATH Token',
+                chain: 'arbitrum',
+                symbol: 'MATH',
+                address: '0x99f40b01ba9c469193b360f72740e416b17ac332',
+                decimals: 18
+            },
+            { 
+                id: 33,
+                name: 'MCDEX Token',
+                chain: 'arbitrum',
+                symbol: 'MCB',
+                address: '0x4e352cf164e64adcbad318c3a1e222e9eba4ce42',
+                decimals: 18
+            },
+            { 
+                id: 34,
+                name: 'Magic Internet Money',
+                chain: 'arbitrum',
+                symbol: 'MIM',
+                address: '0xfea7a6a0b346362bf88a9e4a88416b77a57d6c2a',
+                decimals: 18
+            },
+            { 
+                id: 35,
+                name: 'Maker',
+                chain: 'arbitrum',
+                symbol: 'MKR',
+                address: '0x2e9a6df78e42a30712c10a9dc4b1c8656f8f2879',
+                decimals: 18
+            },
+            { 
+                id: 36,
+                name: 'Meta',
+                chain: 'arbitrum',
+                symbol: 'MTA',
+                address: '0x5298ee77a8f9e226898403ebac33e68a62f770a0',
+                decimals: 18
+            },
+            { 
+                id: 37,
+                name: 'Indexed',
+                chain: 'arbitrum',
+                symbol: 'NDX',
+                address: '0xb965029343d55189c25a7f3e0c9394dc0f5d41b1',
+                decimals: 18
+            },
+            { 
+                id: 38,
+                name: 'OVR',
+                chain: 'arbitrum',
+                symbol: 'OVR',
+                address: '0x55704a0e9e2eb59e176c5b69655dbd3dcdcfc0f0',
+                decimals: 18
+            },
+            /*{ 
+                id: 39,
+                name: 'Plenny',
+                chain: 'arbitrum',
+                symbol: 'PL2',
+                address: '',
+                decimals: 0
+            },*/
+            { 
+                id: 40,
+                name: 'Premia',
+                chain: 'arbitrum',
+                symbol: 'PREMIA',
+                address: '0x51fc0f6660482ea73330e414efd7808811a57fa2',
+                decimals: 18
+            },
+            { 
+                id: 41,
+                name: 'Rari Governance Token',
+                chain: 'arbitrum',
+                symbol: 'RGT',
+                address: '0xef888bca6ab6b1d26dbec977c455388ecd794794',
+                decimals: 18
+            },
+            { 
+                id: 42,
+                name: 'Stake DAO Token',
+                chain: 'arbitrum',
+                symbol: 'SDT',
+                address: '0x7ba4a00d54a07461d9db2aef539e91409943adc9',
+                decimals: 18
+            },
+            { 
+                id: 43,
+                name: 'Spell Token',
+                chain: 'arbitrum',
+                symbol: 'SPELL',
+                address: '0x3e6648c5a70a150a88bce65f4ad4d506fe15d2af',
+                decimals: 18
+            },
+            { 
+                id: 44,
+                name: 'Spell Token',
+                chain: 'arbitrum',
+                symbol: 'SPELL',
+                address: '0x739ca6d71365a08f584c8fc4e1029045fa8abc4b',
+                decimals: 18
+            },
+            /*{ 
+                id: 45,
+                name: 'Swapr',
+                chain: 'arbitrum',
+                symbol: 'SWPR',
+                address: '',
+                decimals: 0
+            },
+            { 
+                id: 46,
+                name: 'USD Redeem',
+                chain: 'arbitrum',
+                symbol: 'USDR',
+                address: '',
+                decimals: 0
+            },
+            { 
+                id: 47,
+                name: 'dForce USD',
+                chain: 'arbitrum',
+                symbol: 'USX',
+                address: '',
+                decimals: 0
+            },*/
+            { 
+                id: 48,
+                name: 'VISOR',
+                chain: 'arbitrum',
+                symbol: 'VISOR',
+                address: '0x995c235521820f2637303ca1970c7c044583df44',
+                decimals: 18
+            },
+            { 
+                id: 49,
+                name: 'Wrapped BTC',
+                chain: 'arbitrum',
+                symbol: 'WBTC',
+                address: '0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f',
+                decimals: 8
+            },
+            /*{ 
+                id: 50,
+                name: 'Wrapped CHI',
+                chain: 'arbitrum',
+                symbol: 'WCHI',
+                address: '',
+                decimals: 0
+            },*/
+            { 
+                id: 51,
+                name: 'Wrapped Ether',
+                chain: 'arbitrum',
+                symbol: 'WETH',
+                address: '0x82af49447d8a07e3bd95bd0d56f35241523fbab1',
+                decimals: 18
+            },
+            { 
+                id: 52,
+                name: 'Wootrade Network',
+                chain: 'arbitrum',
+                symbol: 'WOO',
+                address: '0xcafcd85d8ca7ad1e1c6f82f651fa15e33aefd07b',
+                decimals: 18
+            },
+            { 
+                id: 53,
+                name: 'yearn.finance',
+                chain: 'arbitrum',
+                symbol: 'YFI',
+                address: '0x82e3a8f066a6989666b031d916c43672085b1582',
+                decimals: 18
+            },
+            { 
+                id: 54,
+                name: 'Zippie',
+                chain: 'arbitrum',
+                symbol: 'ZIPT',
+                address: '0x0f61b24272af65eacf6adfe507028957698e032f',
+                decimals: 18
             }
         ],
         dexes: [
