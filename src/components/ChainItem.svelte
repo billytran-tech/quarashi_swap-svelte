@@ -1,15 +1,23 @@
 <script>
-    import { selectChain, swapInfo, menu } from '../stores.js'
+    import { selectChain, swapInfo, menu, tokens } from '../stores.js'
+    import { getTokens } from '../common/utils';
 
     export let chain
 
-    function handleSelectChain() {
+    async function handleSelectChain() {
         $selectChain.chain = chain
         if($selectChain.fromTo == 'from'){
             $swapInfo.fromChain=chain
         }else{
             $swapInfo.toChain=chain
         }
+
+        $tokens.page = 0
+        $tokens.isEnd = false
+        let result = await getTokens($selectChain.chain.network, $tokens.page+1, 150)
+        $tokens.tokens = result.results
+        $tokens.page = $tokens.page + 1
+        $tokens.isEnd = result.next == null ? true : false
 
         if($swapInfo.fromChain.id == $swapInfo.toChain.id){
             $menu = 'swaps'
@@ -20,11 +28,11 @@
 
 </script>
 
-<div class="chain-item px-2 py-2 rounded-lg" style="background: rgba(11, 11, 18, 0.5);" class:select-item={chain.name == $selectChain.chain.name} on:click="{handleSelectChain}">
+<div class="chain-item px-2 py-2 rounded-lg" style="background: rgba(11, 11, 18, 0.5);" class:select-item={chain.label == $selectChain.chain.label} on:click="{handleSelectChain}">
     <div class="flex justify-center">
-        <img src="{'/chain-logos/'+chain.name+'.png'}" alt="image" width="30" height="30">
+        <img src="{'/chain-logos/'+chain.label+'.png'}" alt="image" width="30" height="30">
     </div>
-    <div class="text-white text-xs font-light text-center">{chain.name}</div>
+    <div class="text-white text-xs font-light text-center">{chain.label}</div>
 </div>
 
 <style>

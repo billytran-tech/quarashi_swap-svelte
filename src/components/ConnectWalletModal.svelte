@@ -5,9 +5,9 @@
         { id: 1, name: 'MetaMask', logo: 'metamask.png' },
         { id: 2, name: 'Coinbase Wallet', logo: 'coinbase.png' },
         { id: 3, name: 'Wallet Connect', logo: 'wallet.png' },
-        { id: 4, name: 'Phantom', logo: 'phantom.png'  },
+        /*{ id: 4, name: 'Phantom', logo: 'phantom.png'  },
         { id: 5, name: 'Solflare', logo: 'solflare.png' },
-        { id: 6, name: 'Near', logo: 'near.png' }
+        { id: 6, name: 'Near', logo: 'near.png' }*/
     ]
 
     

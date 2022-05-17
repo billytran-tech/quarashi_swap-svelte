@@ -1,5 +1,5 @@
 import { get } from 'svelte/store';
-import { swapInfo, rubicSDK, isLoading } from '../stores.js'
+import { swapInfo, rubicSDK, isLoading, isTokenLoading } from '../stores.js'
 
 export const getTrades = async () => {
     let storeSwapInfo = get(swapInfo)
@@ -102,4 +102,65 @@ export const getCrossTrade = async () => {
         isLoading.set(storeIsLoading)
         swapInfo.set(storeSwapInfo)
     }
+}
+
+export const getTokens = async (network, page, pageSize) => {
+    let storeIsTokenLoading = get(isTokenLoading)
+    storeIsTokenLoading = true
+    isTokenLoading.set(storeIsTokenLoading)
+
+    const endpoint = 'https://thingproxy.freeboard.io/fetch/https://api.rubic.exchange/api/tokens/?network='+network+'&page='+page+'&pageSize='+pageSize
+    const response = await fetch(endpoint)
+    const data = await response.json()
+    console.log(data)
+
+    storeIsTokenLoading = get(isTokenLoading)
+    storeIsTokenLoading = false
+    isTokenLoading.set(storeIsTokenLoading)
+
+    return data
+}
+
+export const getTokensByAddress = async (network, address) => {
+    let storeIsTokenLoading = get(isTokenLoading)
+    storeIsTokenLoading = true
+    isTokenLoading.set(storeIsTokenLoading)
+
+    const endpoint = 'https://thingproxy.freeboard.io/fetch/https://api.rubic.exchange/api/tokens/?network='+network+'&address='+address
+    const response = await fetch(endpoint)
+    const data = await response.json()
+    console.log(data)
+
+    storeIsTokenLoading = get(isTokenLoading)
+    storeIsTokenLoading = false
+    isTokenLoading.set(storeIsTokenLoading)
+
+    return data
+}
+
+export const getTokensByName = async (network, name) => {
+    let storeIsTokenLoading = get(isTokenLoading)
+    storeIsTokenLoading = true
+    isTokenLoading.set(storeIsTokenLoading)
+
+    const endpoint = 'https://thingproxy.freeboard.io/fetch/https://api.rubic.exchange/api/tokens/?network='+network+'&title='+name
+    const response = await fetch(endpoint)
+    const data = await response.json()
+    console.log(data)
+
+    storeIsTokenLoading = get(isTokenLoading)
+    storeIsTokenLoading = false
+    isTokenLoading.set(storeIsTokenLoading)
+
+    return data
+}
+
+export const debounce = (func, delay = 350) => {
+    let timerId;
+    return (...args) => {
+        clearTimeout(timerId);
+        timerId = setTimeout(() => {
+            func.apply(this, args);
+        }, delay);
+    };
 }

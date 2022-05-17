@@ -5,8 +5,9 @@
     import { Router, Route } from 'svelte-routing';
     import Home from './routes/Home.svelte';
     import MyTrades from './routes/MyTrades.svelte';
-    import { rubicSDK, storeWalletProvider } from './stores';
+    import { rubicSDK, storeWalletProvider, tokens, swapInfo } from './stores';
     import { configuration } from './constants/rpc-providers';
+    import { getTokens } from './common/utils';
   
     export let url = '';
 
@@ -15,6 +16,8 @@
         //initConnectWallet()
     }
 
+    initTokens()
+    
     async function initRubicSDK() {
         // create SDK instance
         $rubicSDK = await RubicSDK.SDK.createSDK(configuration);
@@ -35,6 +38,13 @@
             let updateConfiguration = {...configuration, walletProvider};
             await $rubicSDK.updateConfiguration(updateConfiguration);
         }
+    }
+
+    async function initTokens() {
+        let result = await getTokens($swapInfo.fromChain.network, $tokens.page+1, 150)
+        $tokens.tokens = result.results
+        $tokens.page = $tokens.page + 1
+        $tokens.isEnd = result.next == null ? true : false
     }
     
 </script>

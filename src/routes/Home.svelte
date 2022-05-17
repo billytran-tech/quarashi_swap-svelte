@@ -7,14 +7,15 @@
     import DexList from '../components/DexList.svelte';
     import CrossChain from '../components/CrossChain.svelte';  
     import ButtonGroup from '../components/ButtonGroup.svelte';
-    import { swapInfo, menu } from '../stores.js'
+    import { swapInfo, menu, tokens } from '../stores.js';
+    import { getTokens } from '../common/utils';
     
-    function switchFromTo(){
+    async function switchFromTo(){
         let chain = $swapInfo.fromChain
         let token = $swapInfo.fromToken
         $swapInfo.fromChain = $swapInfo.toChain
         $swapInfo.fromToken = $swapInfo.toToken
-        $swapInfo. fromAmount = 0
+        $swapInfo.fromAmount = 0
         $swapInfo.fromPrice = 0
         $swapInfo.toChain = chain
         $swapInfo.toToken = token
@@ -24,6 +25,13 @@
         $swapInfo.dex = null
         $swapInfo.crossTrade =null
         $swapInfo.status = 0
+
+        $tokens.page = 0
+        $tokens.isEnd = false
+        let result = await getTokens($swapInfo.fromChain.network, $tokens.page+1, 150)
+        $tokens.tokens = result.results
+        $tokens.page = $tokens.page + 1
+        $tokens.isEnd = result.next == null ? true : false
     }
 </script>
 

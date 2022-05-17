@@ -1,7 +1,7 @@
 <script>
     import { selectChain, swapInfo, menu } from '../stores.js'
     import SelectToken from './SelectToken.svelte'
-    import { getTrades, getCrossTrade } from '../common/utils';
+    import { getTrades, getCrossTrade, debounce } from '../common/utils';
 
     function handleSelectToken(){
         $selectChain.fromTo='from'
@@ -19,6 +19,8 @@
         $swapInfo.fromAmount = $swapInfo.fromToken.balance
         document.getElementById("from_amount").value = $swapInfo.fromToken.balance
     }
+
+    const debouncedUserInput = debounce(handleChange)
 
     $: {
         if($swapInfo.fromToken == null){
@@ -40,7 +42,7 @@
     {:else}
     <SelectToken token={$swapInfo.fromToken} fromTo="from"/>
     {/if}
-    <input type="number" id="from_amount" placeholder="Enter an amount" on:input={handleChange} class="bg-transparent text-right text-2xl text-gray-200 border-0 outline-0">
+    <input type="number" id="from_amount" placeholder="Enter an amount" on:input={debouncedUserInput} class="bg-transparent text-right text-2xl text-gray-200 border-0 outline-0">
 </div>
 <div class="flex justify-between items-center p-2">
     {#if $swapInfo.fromToken != null && $swapInfo.fromToken.balance>0}

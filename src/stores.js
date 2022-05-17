@@ -12,6 +12,12 @@ export const selectChain = writable(
     }
 )
 
+export const tokens = writable({
+    tokens: [],
+    page: 0,
+    isEnd: false
+})
+
 export const swapInfo = writable(
     {
         fromChain: chains[0],
@@ -30,5 +36,6 @@ export const swapInfo = writable(
 )
 
 export const isLoading = writable(false)
+export const isTokenLoading = writable(false)
 export const alert = writable('')
 export const isApproveSwap = writable(true)

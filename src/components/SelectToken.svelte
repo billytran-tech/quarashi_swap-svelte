@@ -22,7 +22,7 @@
 </script>
 
 <div class="flex items-center gap-2 select-token rounded-full px-4 py-2 select-token">
-    <img src="{'https://api.rubic.exchange/assets/'+token.chain+'/'+token.address+'/logo.png'}" alt="{token.symbol}" width="20" height="20">
+    <img src="{token.image}" alt="{token.symbol}" width="20" height="20">
     <span>{token.symbol}</span>
     <div class="flex items-center justify-center cancel-token p-1" on:click="{handleCancelToken}"><span>✕</span></div>
 </div>

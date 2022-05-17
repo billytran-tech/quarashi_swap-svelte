@@ -4,7 +4,8 @@ import { TRADE_TYPE } from './trade-type'
 export const chains = [
     { 
         id: 1,
-        name: 'Ethereum',
+        network: 'ethereum',
+        label: 'Ethereum',
         symbol: 'ETH',
         tokens: [
             { 
@@ -202,8 +203,9 @@ export const chains = [
         ]
     },
     { 
-        id: 56, 
-        name: 'Binance',
+        id: 56,
+        network: 'binance-smart-chain', 
+        label: 'Binance',
         symbol: 'BSC',
         tokens: [
             { 
@@ -389,8 +391,9 @@ export const chains = [
         ]
     },
     { 
-        id: 137, 
-        name: 'Polygon',
+        id: 137,
+        network: 'polygon', 
+        label: 'Polygon',
         symbol: 'POLYGON',
         tokens: [
             { 
@@ -593,8 +596,9 @@ export const chains = [
         tokens: [] 
     },*/
     { 
-        id: 1313161554, 
-        name: 'Aurora',
+        id: 1313161554,
+        network: 'aurora', 
+        label: 'Aurora',
         symbol: 'AURORA',
         tokens: [
             { 
@@ -775,7 +779,8 @@ export const chains = [
     },
     { 
         id: 43114,
-        name: 'Avalanche',
+        network: 'avalanche',
+        label: 'Avalanche',
         symbol: 'AVALANCHE',
         tokens: [
             { 
@@ -962,7 +967,8 @@ export const chains = [
     },
     { 
         id: 250,
-        name: 'Fantom',
+        network: 'fantom',
+        label: 'Fantom',
         symbol: 'FANTOM',
         tokens: [
             { 
@@ -1149,7 +1155,8 @@ export const chains = [
     },
     { 
         id: 1285,
-        name: 'Moonriver',
+        network: 'moonriver',
+        label: 'Moonriver',
         symbol: 'MOONRIVER',
         tokens: [
             { 
@@ -1330,7 +1337,8 @@ export const chains = [
     },
     { 
         id: 1666600000,
-        name: 'Harmony',
+        network: 'harmony',
+        label: 'Harmony',
         symbol: 'HARMONY',
         tokens: [
             { 
@@ -2204,7 +2212,8 @@ export const chains = [
     },*/
     { 
         id: 42161,
-        name: 'Arbitrum',
+        network: 'arbitrum',
+        label: 'Arbitrum',
         symbol: 'ARBITRUM',
         tokens: [
             { 
