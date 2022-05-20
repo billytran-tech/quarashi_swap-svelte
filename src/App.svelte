@@ -5,11 +5,17 @@
     import { Router, Route } from 'svelte-routing';
     import Home from './routes/Home.svelte';
     import MyTrades from './routes/MyTrades.svelte';
-    import { rubicSDK, storeWalletProvider, tokens, swapInfo } from './stores';
+    import { rubicSDK, storeWalletProvider, tokens, swapInfo, web3Modal } from './stores';
     import { configuration } from './constants/rpc-providers';
     import { getTokens } from './common/utils';
   
     export let url = '';
+
+    const Web3Modal = window.Web3Modal.default;
+    const WalletConnectProvider = window.WalletConnectProvider.default;
+    const evmChains = window.evmChains;
+
+    initWeb3Modal()
 
     if(!$rubicSDK){
         initRubicSDK()
@@ -17,13 +23,30 @@
     }
 
     initTokens()
+
+    function initWeb3Modal() {
+        const providerOptions = {
+            walletconnect: {
+                package: WalletConnectProvider,
+                options: {
+                    infuraId: "581bd0dc0e204b8b971d1f390d3325ed",
+                }
+            },
+        };
+
+        $web3Modal = new Web3Modal({
+            cacheProvider: false, // optional
+            providerOptions, // required
+            disableInjectedProvider: false, // optional. For MetaMask / Brave / Opera.
+        });
+    }
     
     async function initRubicSDK() {
         // create SDK instance
         $rubicSDK = await RubicSDK.SDK.createSDK(configuration);
     }
 
-    async function initConnectWallet() {
+    /*async function initConnectWallet() {
         if(window.ethereum.isConnected()){
             console.log(window.ethereum)
             const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
@@ -38,7 +61,7 @@
             let updateConfiguration = {...configuration, walletProvider};
             await $rubicSDK.updateConfiguration(updateConfiguration);
         }
-    }
+    }*/
 
     async function initTokens() {
         let result = await getTokens($swapInfo.fromChain.network, $tokens.page+1, 150)

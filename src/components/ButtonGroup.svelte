@@ -1,6 +1,6 @@
 <script>
     import Loading from './Loading.svelte'
-    import { rubicSDK, swapInfo, storeWalletProvider, isLoading, isApproveSwap, alert, menu } from '../stores.js'
+    import { rubicSDK, swapInfo, storeWalletProvider, isLoading, isApproveSwap, alert, menu, web3Modal } from '../stores.js'
     import { configuration } from '../constants/rpc-providers';
     
     async function handleApprove() {
@@ -64,11 +64,69 @@
         await $rubicSDK.updateConfiguration(updateConfiguration);
         $isLoading = false
     }
+
+    let provider;
+
+    async function handleConnectWallet() {
+        console.log("Opening a dialog", $web3Modal);
+        try {
+            provider = await $web3Modal.connect();
+        } catch(e) {
+            console.log("Could not get a wallet connection", e);
+            return;
+        }
+
+        // Subscribe to accounts change
+        provider.on("accountsChanged", (accounts) => {
+            fetchAccountData();
+        });
+
+        // Subscribe to chainId change
+        provider.on("chainChanged", (chainId) => {
+            fetchAccountData();
+        });
+
+        // Subscribe to networkId change
+        provider.on("networkChanged", (networkId) => {
+            fetchAccountData();
+        });
+
+        await fetchAccountData();
+    }
+
+    async function fetchAccountData() {
+        // Get a Web3 instance for the wallet
+        const web3 = new Web3(provider);
+
+        console.log("Web3 instance is", web3);
+
+        // Get connected chain id from Ethereum node
+        const chainId = await web3.eth.getChainId();
+        // Load chain information over an HTTP API
+        const chainData = evmChains.getChain(chainId);
+        //document.querySelector("#network-name").textContent = chainData.name;
+
+        // Get list of accounts of the connected wallet
+        const accounts = await web3.eth.getAccounts();
+
+        // MetaMask does not give you all accounts, only the selected account
+        console.log("Got accounts", accounts);
+        //selectedAccount = accounts[0];
+
+        $storeWalletProvider = {
+            address: accounts[0],
+            chainId,
+            core: web3
+        }
+        const walletProvider = $storeWalletProvider
+        let updateConfiguration = {...configuration, walletProvider};
+        await $rubicSDK.updateConfiguration(updateConfiguration);        
+    }
 </script>
 
 <div class="my-10 relative">
     {#if !$storeWalletProvider}
-        <label for="modal-connect-wallet" class="btn-secondary absolute w-full rounded-full px-6 py-3 text-center">Connect Wallet</label>
+        <label for="modal-connect-wallet1" class="btn-secondary absolute w-full rounded-full px-6 py-3 text-center" on:click="{handleConnectWallet}">Connect Wallet</label>
     {:else}
         {#if $storeWalletProvider.chainId != $swapInfo.fromChain.id}
             <div class="{$isLoading ? 'btn-status' : 'btn-secondary'} w-full rounded-full px-6 py-3 text-center relative" on:click={$isLoading ? {} : handleSwitchNetwork}>

@@ -39,3 +39,5 @@ export const isLoading = writable(false)
 export const isTokenLoading = writable(false)
 export const alert = writable('')
 export const isApproveSwap = writable(true)
+
+export const web3Modal = writable(null)
