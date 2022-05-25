@@ -31,7 +31,8 @@ export const swapInfo = writable(
         dexes: [],
         dex: null,
         crossTrade: null,
-        status: 0
+        status: 0,
+        hash: null
     }
 )
 
@@ -39,5 +40,6 @@ export const isLoading = writable(false)
 export const isTokenLoading = writable(false)
 export const alert = writable('')
 export const isApproveSwap = writable(true)
+export const isFavoriteToken = writable(false)
 
 export const web3Modal = writable(null)

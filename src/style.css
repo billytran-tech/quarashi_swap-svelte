@@ -14,7 +14,7 @@ body {
     display: block;
     width: 60%;
     height: 60%;
-    background-image: radial-gradient(rgb(201, 33, 205) 0%,#0B0B12 70%,#0B0B12 100%);
+    background-image: radial-gradient(rgb(201, 33, 205) 0%,#0B0B12 80%,#0B0B12 100%);
     filter: blur(180px);
     content: "";
 }

@@ -41,7 +41,35 @@
         console.log('Confirm: '+hash)
         $isLoading = false
         $isApproveSwap = true
+        $swapInfo.hash = hash
 
+        if($menu == 'multichain'){
+            let json = localStorage.getItem($storeWalletProvider.address)
+            let trades = []
+            if(json){
+                trades = JSON.parse(json)
+            }
+            let today = new Date()
+            trades.push({
+                from: $swapInfo.fromChain.label,
+                to: $swapInfo.toChain.label,
+                send: {
+                    token: $swapInfo.fromToken.symbol,
+                    image: $swapInfo.fromToken.image,
+                    amount: $swapInfo.fromAmount
+                },
+                expected: {
+                    token: $swapInfo.toToken.symbol,
+                    image: $swapInfo.toToken.image,
+                    amount: $swapInfo.toAmount
+                },
+                date: today.getDate() + '.' + (today.getMonth()+1) + '.' + today.getFullYear() + ' ' + today.getHours() + ':' + today.getMinutes(),
+                hash: hash,
+                scan: $swapInfo.fromChain.scan_url
+            })
+            localStorage.setItem($storeWalletProvider.address, JSON.stringify(trades))
+        }         
+ 
         document.getElementById("modal-trade-success").click()
     }
 
@@ -120,7 +148,7 @@
         }
         const walletProvider = $storeWalletProvider
         let updateConfiguration = {...configuration, walletProvider};
-        await $rubicSDK.updateConfiguration(updateConfiguration);        
+        await $rubicSDK.updateConfiguration(updateConfiguration);
     }
 </script>
 
@@ -161,7 +189,7 @@
                     </div>
                 {:else if $swapInfo.status == 3}
                     <div class="btn-status w-full rounded-full px-6 py-3 text-center" style="color: #C921CD">
-                        <Loading />Minimum amount is ≈ {$swapInfo.crossTrade.minMaxAmountsErrors.minAmount.toNumber()} {$swapInfo.fromToken.symbol}
+                        <Loading />Minimum amount is ≈ {$swapInfo.crossTrade.minMaxAmountsErrors.minAmount.toNumber().toFixed(5)} {$swapInfo.fromToken.symbol}
                     </div>
                 {:else if $swapInfo.status == 4}
                     <div class="btn-status w-full rounded-full px-6 py-3 text-center" style="color: #C921CD">

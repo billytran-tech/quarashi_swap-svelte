@@ -118,8 +118,9 @@
             <label tabindex="0" class="btn-secondary rounded-full px-6 py-3 ml-6">
                 {$storeWalletProvider.address.substring(0, 5)+'...'+$storeWalletProvider.address.substring($storeWalletProvider.address.length-3)}
             </label>
-            <ul tabindex="0" class="menu menu-compact dropdown-content mt-3 p-2 shadow bg-base-100 rounded-box w-52">
-                <li><a on:click="{handleLogout}">Logout</a></li>
+            <ul tabindex="0" class="menu menu-compact dropdown-content mt-3 p-2 shadow bg-black rounded-box w-52">
+                <li class="text-white"><Link to="/my-trades">My Trades</Link></li>
+                <li class="text-red-500"><a on:click="{handleLogout}">Logout</a></li>
             </ul>
         </div>
         {/if}

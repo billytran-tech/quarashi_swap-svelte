@@ -1,5 +1,5 @@
 <script>
-    import { selectChain, swapInfo, menu, tokens } from '../stores.js'
+    import { selectChain, swapInfo, menu, tokens, isFavoriteToken } from '../stores.js'
     import { getTokens } from '../common/utils';
 
     export let chain
@@ -12,12 +12,21 @@
             $swapInfo.toChain=chain
         }
 
-        $tokens.page = 0
-        $tokens.isEnd = false
-        let result = await getTokens($selectChain.chain.network, $tokens.page+1, 150)
-        $tokens.tokens = result.results
-        $tokens.page = $tokens.page + 1
-        $tokens.isEnd = result.next == null ? true : false
+        if($isFavoriteToken){
+            let json = localStorage.getItem('favorites')
+            let favorites = []
+            if(json) favorites = JSON.parse(json)
+            $tokens.page = 0
+            $tokens.isEnd = false
+            $tokens.tokens = favorites.filter((f) => f.blockchainNetwork == $selectChain.chain.network)
+        }else{
+            $tokens.page = 0
+            $tokens.isEnd = false
+            let result = await getTokens($selectChain.chain.network, $tokens.page+1, 150)
+            $tokens.tokens = result.results
+            $tokens.page = $tokens.page + 1
+            $tokens.isEnd = result.next == null ? true : false
+        }
 
         if($swapInfo.fromChain.id == $swapInfo.toChain.id){
             $menu = 'swaps'

@@ -26,11 +26,12 @@
         if($swapInfo.fromToken == null){
             $swapInfo.fromPrice = 0
         }else{
-            if($swapInfo.fromToken.hasOwnProperty('price')){
+            /*if($swapInfo.fromToken.hasOwnProperty('price')){
                 $swapInfo.fromPrice = $swapInfo.fromAmount * $swapInfo.fromToken.price
             }else{
                 $swapInfo.fromPrice = 0
-            }
+            }*/
+            $swapInfo.fromPrice = $swapInfo.fromAmount * $swapInfo.fromToken.usdPrice
         }        
     }
     

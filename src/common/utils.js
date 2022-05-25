@@ -96,6 +96,8 @@ export const getCrossTrade = async () => {
                     else storeSwapInfo.status = 2
                 }
             }
+
+            console.log(storeSwapInfo.crossTrade)
         }                
 
         storeIsLoading = false
@@ -110,6 +112,7 @@ export const getTokens = async (network, page, pageSize) => {
     isTokenLoading.set(storeIsTokenLoading)
 
     const endpoint = 'https://thingproxy.freeboard.io/fetch/https://api.rubic.exchange/api/tokens/?network='+network+'&page='+page+'&pageSize='+pageSize
+    //const endpoint = 'https://swap.quarashi.network/api/tokens/?network=' + network + '&page=' + page + '&pageSize=' + pageSize
     const response = await fetch(endpoint)
     const data = await response.json()
     console.log(data)

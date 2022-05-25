@@ -7,8 +7,8 @@
     export let i
 
     async function handleSelectToken() {
-        let price = await getPrice(token)
-        token = {...token, price};
+        //let price = await getPrice(token)
+        //token = {...token, price};
         
         if($selectChain.fromTo == 'from')
             $swapInfo.fromToken=token
@@ -48,11 +48,33 @@
         let balance = bigNum.dividedBy(Math.pow(10, _token.decimals)).toNumber()
         token = {..._token, balance: Number.isInteger(balance) ? balance : balance.toFixed(4)}
     }
+
+    function handleFavorite() {
+        isFavorite = isFavorite ? false : true
+        
+        let json = localStorage.getItem('favorites')
+        let favorites = []
+        if(json) favorites = JSON.parse(json)
+        
+        if(isFavorite){
+            favorites.push(token)
+        }else{
+            favorites = favorites.filter((f) => !(f.symbol == token.symbol && f.blockchainNetwork == token.blockchainNetwork))            
+        }
+        localStorage.setItem('favorites', JSON.stringify(favorites))
+    }
     
+    let isFavorite = false
     $: {
         if($storeWalletProvider){
             if(!token.hasOwnProperty('balance')) getBalance(token)
         }
+
+        let json = localStorage.getItem('favorites')
+        let favorites = []
+        if(json) favorites = JSON.parse(json)
+        let favorite = favorites.find(f => f.symbol == token.symbol && f.blockchainNetwork == token.blockchainNetwork)
+        isFavorite = favorite ? true : false
     }
 </script>
 
@@ -66,12 +88,26 @@
     {#if token.hasOwnProperty('balance') && token.balance > 0}
     <span class="text-white">{token.balance}</span>
     {/if}
-    <img src="/star.png" alt="icon image" width="24" height="24">
+    <!--<img src="/star.png" alt="icon image" width="24" height="24">-->
+    {#if isFavorite}
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="yellow" xmlns="http://www.w3.org/2000/svg" on:click|stopPropagation="{handleFavorite}">
+            <path d="M39.8293 22.3723L40.0628 22.9589L40.6927 23.0003L61.4679 24.3666L45.5213 37.8856L45.0447 38.2897L45.199 38.8953L50.4287 59.4198L32.5343 48.1101L32 47.7724L31.4657 48.1101L13.5713 59.4198L18.8013 38.8943L18.9556 38.2887L18.4789 37.8846L2.53226 24.3668L23.3072 23.0005L23.9372 22.959L24.1707 22.3725L32 2.70389L39.8293 22.3723Z" stroke="yellow" stroke-width="3"></path>
+        </svg>
+    {:else}
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" on:click|stopPropagation="{handleFavorite}">
+            <path d="M39.8293 22.3723L40.0628 22.9589L40.6927 23.0003L61.4679 24.3666L45.5213 37.8856L45.0447 38.2897L45.199 38.8953L50.4287 59.4198L32.5343 48.1101L32 47.7724L31.4657 48.1101L13.5713 59.4198L18.8013 38.8943L18.9556 38.2887L18.4789 37.8846L2.53226 24.3668L23.3072 23.0005L23.9372 22.959L24.1707 22.3725L32 2.70389L39.8293 22.3723Z" stroke="white" stroke-width="3"></path>
+        </svg>
+    {/if}    
 </div>
 
 <style>
     .token-item:hover {
         cursor: pointer;
         border: 1px solid #C921CD;
+    }
+
+    svg {
+        width: 24px;
+        height: 24px;
     }
 </style>

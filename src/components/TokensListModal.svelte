@@ -3,10 +3,11 @@
     import ChainItem from './ChainItem.svelte';
     import TokenItem from './TokenItem.svelte';
     import { chains } from '../constants/chains';
-    import { swapInfo, isTokenLoading, tokens, selectChain } from '../stores.js'
+    import { isTokenLoading, tokens, selectChain, isFavoriteToken } from '../stores.js'
     import { getTokens, getTokensByAddress, getTokensByName, debounce } from '../common/utils';
 
     onMount(() => {
+        //document.getElementById("modal-trade-success").click()
 		const list_tokens = document.getElementById('list_tokens')
         list_tokens.addEventListener('scroll', handleScroll)
 	});
@@ -20,7 +21,7 @@
             let arr = result.results == undefined ? [] : result.results
             $tokens.tokens = [...$tokens.tokens, ...arr]
             $tokens.page = $tokens.page + 1
-            $tokens.isEnd = result.next == null ? true : false
+            $tokens.isEnd = result.next == null ? true : false            
         }
     }
 
@@ -43,11 +44,32 @@
             $tokens.tokens = result
             $tokens.page = 0
             $tokens.isEnd = false
-        }
+        }        
     }
 
     const debouncedUserInput = debounce(handleInputChange)
 
+    async function handleFavorite(){
+        $isFavoriteToken = $isFavoriteToken ? false : true
+        if($isFavoriteToken){
+            let json = localStorage.getItem('favorites')
+            let favorites = []
+            if(json) favorites = JSON.parse(json)
+            $tokens.page = 0
+            $tokens.isEnd = false
+            $tokens.tokens = favorites.filter((f) => f.blockchainNetwork == $selectChain.chain.network)
+        }else{
+            $tokens.page = 0
+            $tokens.isEnd = false
+            let result = await getTokens($selectChain.chain.network, $tokens.page+1, 150)
+            $tokens.tokens = result.results
+            $tokens.page = $tokens.page + 1
+            $tokens.isEnd = result.next == null ? true : false
+        }
+    }
+
+    let _tokens = []
+    $: _tokens = $tokens.tokens
 </script>
 
 <input type="checkbox" id="modal-tokenlist" class="modal-toggle">
@@ -55,7 +77,7 @@
     <div class="modal-box relative" style="max-width:600px; width:600px">
         <label for="modal-tokenlist" class="btn btn-sm btn-circle absolute right-2 top-2" id="btn_modal_token_list_close">✕</label>
         <h3 class="text-lg font-bold text-white">Tokens List</h3>
-        <div class="flex items-center justify-center mt-5">
+        <div class="flex items-center justify-between mt-5 gap-3">
             <div class="flex rounded-lg w-full search-input-group">
                 <input type="text" class="px-4 py-2 w-full bg-transparent border-0 outline-0 text-white" on:input={debouncedUserInput} placeholder="Search name or paste address...">
                 <button class="flex items-center px-4">
@@ -64,6 +86,13 @@
                     </svg>
                 </button>
             </div>
+            <button class="flex items-center rounded-lg" style="border: 1px solid #C921CD; padding: 8px" on:click="{handleFavorite}">
+                {#if $isFavoriteToken}
+                    <i class="fa-solid fa-arrow-left-long" style="color: #C921CD; font-size: 18px"></i>
+                {:else}
+                    <i class="fa-regular fa-star" style="color: #C921CD; font-size: 18px"></i>
+                {/if}                
+            </button>
         </div>
         <div class="flex gap-5 mt-5">
             <div class="w-2/5 rounded-lg" id="list_chains">
@@ -74,8 +103,8 @@
                 </div>
             </div>
             <div class="w-3/5 py-5 relative" id="list_tokens" style="overflow-y: auto; height: 390px">
-                {#if $tokens.tokens.length > 0}
-                    {#each $tokens.tokens as token, i}
+                {#if _tokens.length > 0}
+                    {#each _tokens as token, i}
                     <TokenItem {token} {i}/>
                     {/each}
                 {:else}
@@ -100,5 +129,5 @@
     #list_chains {
         background: rgba(255, 255, 255, 0.1);
     }
-
+    
 </style>
