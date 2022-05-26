@@ -5,7 +5,7 @@
     
     let trades = []
     if($storeWalletProvider){
-        let json = localStorage.getItem($storeWalletProvider.address)
+        let json = localStorage.getItem($storeWalletProvider?.address)
         if(json){
             trades = JSON.parse(json)
         }
