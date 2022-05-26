@@ -4,10 +4,12 @@
     $menu='my-trades'
     
     let trades = []
-    let json = localStorage.getItem($storeWalletProvider.address)
-    if(json){
-        trades = JSON.parse(json)
-    }
+    if($storeWalletProvider){
+        let json = localStorage.getItem($storeWalletProvider.address)
+        if(json){
+            trades = JSON.parse(json)
+        }
+    }    
 </script>
 
 <div class="flex flex-grow">
