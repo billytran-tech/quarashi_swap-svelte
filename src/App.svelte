@@ -4,7 +4,6 @@
     import Alert from './components/Alert.svelte'
     import { Router, Route } from 'svelte-routing';
     import Home from './routes/Home.svelte';
-    import MyTrades from './routes/MyTrades.svelte';
     import { rubicSDK, storeWalletProvider, tokens, swapInfo, web3Modal } from './stores';
     import { configuration } from './constants/rpc-providers';
     import { getTokens } from './common/utils';
@@ -78,7 +77,6 @@
         <Header />
         <div class="flex flex-grow">
             <Route path="/"><Home /></Route>
-            <Route path="/my-trades"><MyTrades /></Route>
         </div>
         <Footer />
     </div>

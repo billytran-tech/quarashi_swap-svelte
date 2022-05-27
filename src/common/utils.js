@@ -111,8 +111,8 @@ export const getTokens = async (network, page, pageSize) => {
     storeIsTokenLoading = true
     isTokenLoading.set(storeIsTokenLoading)
 
-    const endpoint = 'https://thingproxy.freeboard.io/fetch/https://api.rubic.exchange/api/tokens/?network='+network+'&page='+page+'&pageSize='+pageSize
-    //const endpoint = 'https://swap.quarashi.network/api/tokens/?network=' + network + '&page=' + page + '&pageSize=' + pageSize
+    //const endpoint = 'https://thingproxy.freeboard.io/fetch/https://api.rubic.exchange/api/tokens/?network='+network+'&page='+page+'&pageSize='+pageSize
+    const endpoint = 'https://swap.quarashi.network/api/tokens/?network=' + network + '&page=' + page + '&pageSize=' + pageSize
     const response = await fetch(endpoint)
     const data = await response.json()
     console.log(data)
@@ -129,7 +129,8 @@ export const getTokensByAddress = async (network, address) => {
     storeIsTokenLoading = true
     isTokenLoading.set(storeIsTokenLoading)
 
-    const endpoint = 'https://thingproxy.freeboard.io/fetch/https://api.rubic.exchange/api/tokens/?network='+network+'&address='+address
+    //const endpoint = 'https://thingproxy.freeboard.io/fetch/https://api.rubic.exchange/api/tokens/?network='+network+'&address='+address
+    const endpoint = 'https://swap.quarashi.network/api/tokens/?network=' + network + '&address=' + address
     const response = await fetch(endpoint)
     const data = await response.json()
     console.log(data)
@@ -146,7 +147,8 @@ export const getTokensByName = async (network, name) => {
     storeIsTokenLoading = true
     isTokenLoading.set(storeIsTokenLoading)
 
-    const endpoint = 'https://thingproxy.freeboard.io/fetch/https://api.rubic.exchange/api/tokens/?network='+network+'&title='+name
+    //const endpoint = 'https://thingproxy.freeboard.io/fetch/https://api.rubic.exchange/api/tokens/?network='+network+'&title='+name
+    const endpoint = 'https://swap.quarashi.network/api/tokens/?network=' + network + '&title=' + name
     const response = await fetch(endpoint)
     const data = await response.json()
     console.log(data)

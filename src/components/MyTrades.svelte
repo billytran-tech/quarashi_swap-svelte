@@ -1,15 +1,15 @@
 <script>
-    import { menu, storeWalletProvider } from '../stores.js'
+    import { storeWalletProvider } from '../stores.js'
     
-    $menu='my-trades'
-    
-    let trades = []
-    if($storeWalletProvider){
-        let json = localStorage.getItem($storeWalletProvider?.address)
-        if(json){
-            trades = JSON.parse(json)
+    let my_trades = []
+    $:{
+        if($storeWalletProvider){
+            let json = localStorage.getItem($storeWalletProvider?.address)
+            if(json){
+                my_trades = JSON.parse(json)
+            }
         }
-    }    
+    }  
 </script>
 
 <div class="flex flex-grow">
@@ -17,7 +17,7 @@
         <div class="card">
             <div class="card-body text-white">
                 <div class="text-2xl">My Trades</div>
-                {#if trades.length > 0}
+                {#if my_trades.length > 0}
                     <div style="overflow-x: auto;">
                         <table class="table-auto">
                             <thead>
@@ -33,7 +33,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                {#each trades as trade}
+                                {#each my_trades as trade}
                                     <tr>
                                         <td>
                                             <a href="{trade.scan + '/tx/' + trade.hash}" class="flex justify-center items-center">

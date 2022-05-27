@@ -103,14 +103,14 @@
 <div class="navbar bg-transparent z-10 p-8">
     <div class="navbar-start">
         <img src="/logo.png" alt="icon image" width="24" height="24">
-        <a href="/" class="normal-case text-xl text-white ml-4">QUARASHI</a>        
+        <a href="#" class="normal-case text-xl text-white ml-4">QUARASHI</a>        
     </div>
     <div class="navbar-center hidden lg:flex">
-        <Link to="/" on:click={onSwaps} class="btn-primary rounded-full px-6 py-3 {$menu=='swaps' ? 'active' : ''}">Swaps</Link>
-        <Link to="/" on:click={onMultichain} class="btn-primary rounded-full px-6 py-3 ml-6 {$menu=='multichain' ? 'active' : ''}">Multi-Chain</Link>
+        <div on:click={onSwaps} class="btn-primary rounded-full px-6 py-3 {$menu=='swaps' ? 'active' : ''}">Swaps</div>
+        <div on:click={onMultichain} class="btn-primary rounded-full px-6 py-3 ml-6 {$menu=='multichain' ? 'active' : ''}">Multi-Chain</div>
     </div>
     <div class="navbar-end">
-        <!--<Link to="/my-trades" class="btn-primary rounded-full px-6 py-3 {$menu=='my-trades' ? 'active' : ''}">My Trades</Link>-->
+        <div on:click="{() => $menu = 'my-trades'}" class="btn-primary rounded-full px-6 py-3 {$menu=='my-trades' ? 'active' : ''}">My Trades</div>
         {#if $storeWalletProvider==null}
         <label for="modal-connect-wallet1" class="btn-secondary rounded-full px-6 py-3 ml-6" on:click="{handleConnectWallet}">Connect Wallet</label>
         {:else}
@@ -118,8 +118,7 @@
             <label tabindex="0" class="btn-secondary rounded-full px-6 py-3 ml-6">
                 {$storeWalletProvider.address.substring(0, 5)+'...'+$storeWalletProvider.address.substring($storeWalletProvider.address.length-3)}
             </label>
-            <ul tabindex="0" class="menu menu-compact dropdown-content mt-3 p-2 shadow bg-black rounded-box w-52">
-                <li class="text-white"><Link to="/my-trades">My Trades</Link></li>
+            <ul tabindex="0" class="menu menu-compact dropdown-content mt-3 p-2 shadow bg-black rounded-box w-52">                
                 <li class="text-red-500"><a on:click="{handleLogout}">Logout</a></li>
             </ul>
         </div>
@@ -140,6 +139,9 @@
 <ConnectWalletModal />
 
 <style>
+    .btn-primary {
+        cursor: pointer;
+    }
     .btn-secondary {
         cursor: pointer;
     }
