@@ -4,6 +4,7 @@ import { chains } from './constants/chains';
 export const menu = writable('swaps')
 export const rubicSDK = writable(null)
 export const storeWalletProvider = writable(null)
+export const walletAddress = writable(null)
 
 export const selectChain = writable(
     {

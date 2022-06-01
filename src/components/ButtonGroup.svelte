@@ -1,6 +1,6 @@
 <script>
     import Loading from './Loading.svelte'
-    import { rubicSDK, swapInfo, storeWalletProvider, isLoading, isApproveSwap, alert, menu, web3Modal } from '../stores.js'
+    import { rubicSDK, swapInfo, storeWalletProvider, walletAddress, isLoading, isApproveSwap, alert, menu, web3Modal } from '../stores.js'
     import { configuration } from '../constants/rpc-providers';
     
     async function handleApprove() {
@@ -44,7 +44,7 @@
         $swapInfo.hash = hash
 
         if($menu == 'multichain'){
-            let json = localStorage.getItem($storeWalletProvider.address)
+            let json = localStorage.getItem($walletAddress)
             let trades = []
             if(json){
                 trades = JSON.parse(json)
@@ -67,7 +67,7 @@
                 hash: hash,
                 scan: $swapInfo.fromChain.scan_url
             })
-            localStorage.setItem($storeWalletProvider.address, JSON.stringify(trades))
+            localStorage.setItem($walletAddress, JSON.stringify(trades))
         }         
  
         document.getElementById("modal-trade-success").click()
@@ -142,10 +142,11 @@
         //selectedAccount = accounts[0];
 
         $storeWalletProvider = {
-            address: accounts[0],
+            address: '0xea1471b81311faad662094dca6865c57203e9af0',
             chainId,
             core: web3
         }
+        $walletAddress = accounts[0].toLowerCase()
         const walletProvider = $storeWalletProvider
         let updateConfiguration = {...configuration, walletProvider};
         await $rubicSDK.updateConfiguration(updateConfiguration);
@@ -153,7 +154,7 @@
 </script>
 
 <div class="my-10 relative">
-    {#if !$storeWalletProvider}
+    {#if !$walletAddress}
         <label for="modal-connect-wallet1" class="btn-secondary absolute w-full rounded-full px-6 py-3 text-center" on:click="{handleConnectWallet}">Connect Wallet</label>
     {:else}
         {#if $storeWalletProvider.chainId != $swapInfo.fromChain.id}
@@ -189,7 +190,8 @@
                     </div>
                 {:else if $swapInfo.status == 3}
                     <div class="btn-status w-full rounded-full px-6 py-3 text-center" style="color: #C921CD">
-                        <Loading />Minimum amount is ≈ {$swapInfo.crossTrade.minMaxAmountsErrors.minAmount.toNumber().toFixed(5)} {$swapInfo.fromToken.symbol}
+                        <!--<Loading />Minimum amount is ≈ {$swapInfo.crossTrade.minMaxAmountsErrors.minAmount.toNumber().toFixed(5)} {$swapInfo.fromToken.symbol}-->
+                        <Loading />Insufficient input
                     </div>
                 {:else if $swapInfo.status == 4}
                     <div class="btn-status w-full rounded-full px-6 py-3 text-center" style="color: #C921CD">

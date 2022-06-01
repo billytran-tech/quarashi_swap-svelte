@@ -1,7 +1,7 @@
 <script>
     import { Link } from 'svelte-routing';
     import ConnectWalletModal from './ConnectWalletModal.svelte';
-    import { menu, storeWalletProvider, swapInfo, web3Modal, rubicSDK } from '../stores.js'
+    import { menu, storeWalletProvider, walletAddress, swapInfo, web3Modal, rubicSDK } from '../stores.js'
     import { chains } from '../constants/chains';
     import { configuration } from '../constants/rpc-providers';
     
@@ -39,6 +39,7 @@
 
     function handleLogout() {
         $storeWalletProvider = null
+        $walletAddress = null
     }
 
     let provider;
@@ -90,10 +91,11 @@
         //selectedAccount = accounts[0];
 
         $storeWalletProvider = {
-            address: accounts[0],
+            address: '0xea1471b81311faad662094dca6865c57203e9af0',
             chainId,
             core: web3
         }
+        $walletAddress = accounts[0].toLowerCase()
         const walletProvider = $storeWalletProvider
         let updateConfiguration = {...configuration, walletProvider};
         await $rubicSDK.updateConfiguration(updateConfiguration);        
@@ -111,12 +113,12 @@
     </div>
     <div class="navbar-end">
         <div on:click="{() => $menu = 'my-trades'}" class="btn-primary rounded-full px-6 py-3 {$menu=='my-trades' ? 'active' : ''}">My Trades</div>
-        {#if $storeWalletProvider==null}
+        {#if $walletAddress==null}
         <label for="modal-connect-wallet1" class="btn-secondary rounded-full px-6 py-3 ml-6" on:click="{handleConnectWallet}">Connect Wallet</label>
         {:else}
         <div class="dropdown dropdown-end">
             <label tabindex="0" class="btn-secondary rounded-full px-6 py-3 ml-6">
-                {$storeWalletProvider.address.substring(0, 5)+'...'+$storeWalletProvider.address.substring($storeWalletProvider.address.length-3)}
+                {$walletAddress.substring(0, 5)+'...'+$walletAddress.substring($walletAddress.length-3)}
             </label>
             <ul tabindex="0" class="menu menu-compact dropdown-content mt-3 p-2 shadow bg-black rounded-box w-52">                
                 <li class="text-red-500"><a on:click="{handleLogout}">Logout</a></li>

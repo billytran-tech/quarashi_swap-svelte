@@ -1,5 +1,5 @@
 <script>
-    import { rubicSDK, selectChain, swapInfo, storeWalletProvider, menu } from '../stores.js'
+    import { rubicSDK, selectChain, swapInfo, storeWalletProvider, walletAddress, menu } from '../stores.js'
     import { NATIVE_TOKEN_ADDRESS } from '../constants/native-token-address';
     import { getTrades, getCrossTrade } from '../common/utils';
 
@@ -40,9 +40,9 @@
         
         let bigNum
         if(_token.address == NATIVE_TOKEN_ADDRESS){
-            bigNum = await web3Public.getBalance($storeWalletProvider.address)              
+            bigNum = await web3Public.getBalance($walletAddress)              
         }else{
-            bigNum = await web3Public.getBalance($storeWalletProvider.address, _token.address)            
+            bigNum = await web3Public.getBalance($walletAddress, _token.address)            
         }
         
         let balance = bigNum.dividedBy(Math.pow(10, _token.decimals)).toNumber()
@@ -66,7 +66,7 @@
     
     let isFavorite = false
     $: {
-        if($storeWalletProvider){
+        if($storeWalletProvider && $walletAddress){
             if(!token.hasOwnProperty('balance')) getBalance(token)
         }
 

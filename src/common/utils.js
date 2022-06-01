@@ -84,8 +84,9 @@ export const getCrossTrade = async () => {
         if(storeSwapInfo.crossTrade){
             storeSwapInfo.toAmount = storeSwapInfo.crossTrade.to.tokenAmount.toNumber()
             storeSwapInfo.toPrice = storeSwapInfo.crossTrade.to.tokenAmount.toNumber() * storeSwapInfo.crossTrade.to.price.toNumber()
+            console.log(storeSwapInfo.crossTrade)
 
-            if(storeSwapInfo.crossTrade.minMaxAmountsErrors.minAmount){
+            /*if(storeSwapInfo.crossTrade.minMaxAmountsErrors.minAmount){
                 storeSwapInfo.status = 3            
             }else{
                 if(storeSwapInfo.fromAmount > storeSwapInfo.fromToken.balance){
@@ -95,9 +96,16 @@ export const getCrossTrade = async () => {
                     if(isApprove) storeSwapInfo.status = 1
                     else storeSwapInfo.status = 2
                 }
+            }*/
+            if(storeSwapInfo.fromAmount > storeSwapInfo.fromToken.balance){
+                storeSwapInfo.status = 4
+            }else{
+                let isApprove = await storeSwapInfo.crossTrade.needApprove()
+                if(isApprove) storeSwapInfo.status = 1
+                else storeSwapInfo.status = 2
             }
-
-            console.log(storeSwapInfo.crossTrade)
+        }else{
+            storeSwapInfo.status = 3
         }                
 
         storeIsLoading = false

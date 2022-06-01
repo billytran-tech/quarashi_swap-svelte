@@ -7,7 +7,7 @@
     import DexList from './DexList.svelte';
     import CrossChain from './CrossChain.svelte';  
     import ButtonGroup from './ButtonGroup.svelte';
-    import { swapInfo, menu, tokens, storeWalletProvider } from '../stores.js';
+    import { swapInfo, menu, tokens, storeWalletProvider, walletAddress } from '../stores.js';
     import { getTokens } from '../common/utils';
     
     async function switchFromTo(){
@@ -167,7 +167,7 @@
                             <div class="my-3" style="border-top: 1px solid #383636;"></div>
                             <div class="flex justify-between">
                                 <span class="text-white">You will receive {$swapInfo.toChain.symbol} tokens at this address</span>
-                                <span class="text-white">{$storeWalletProvider.address.substring(0, 5)+'...'+$storeWalletProvider.address.substring($storeWalletProvider.address.length-3)} <a href="{$swapInfo.toChain.scan_url + '/address/' + $storeWalletProvider.address}" target="_blank" style="color: #C921CD;"><i class="fa-solid fa-chart-simple"></i></a></span>
+                                <span class="text-white">{$walletAddress.substring(0, 5)+'...'+$walletAddress.substring($walletAddress.length-3)} <a href="{$swapInfo.toChain.scan_url + '/address/' + $walletAddress}" target="_blank" style="color: #C921CD;"><i class="fa-solid fa-chart-simple"></i></a></span>
                             </div>
                         </div>
                     </div>

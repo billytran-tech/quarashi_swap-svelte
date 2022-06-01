@@ -1,10 +1,10 @@
 <script>
-    import { storeWalletProvider } from '../stores.js'
+    import { storeWalletProvider, walletAddress } from '../stores.js'
     
     let my_trades = []
     $:{
-        if($storeWalletProvider){
-            let json = localStorage.getItem($storeWalletProvider?.address)
+        if($walletAddress){
+            let json = localStorage.getItem($walletAddress)
             if(json){
                 my_trades = JSON.parse(json)
             }
