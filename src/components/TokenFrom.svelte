@@ -1,10 +1,18 @@
 <script>
-    import { selectChain, swapInfo, menu } from '../stores.js'
+    import { selectChain, swapInfo, menu, tokens } from '../stores.js'
     import SelectToken from './SelectToken.svelte'
     import { getTrades, getCrossTrade, debounce } from '../common/utils';
 
-    function handleSelectToken(){
+    async function handleSelectToken(){
         $selectChain.fromTo='from'
+        if($selectChain.chain != $swapInfo.fromChain){
+            $tokens.page = 0
+            $tokens.isEnd = false
+            let result = await getTokens($swapInfo.fromChain.network, $tokens.page+1, 150)
+            $tokens.tokens = result.results
+            $tokens.page = $tokens.page + 1
+            $tokens.isEnd = result.next == null ? true : false
+        }
         $selectChain.chain=$swapInfo.fromChain
     }
 
@@ -18,6 +26,9 @@
     function handleMax(){
         $swapInfo.fromAmount = $swapInfo.fromToken.balance
         document.getElementById("from_amount").value = $swapInfo.fromToken.balance
+
+        if($menu == 'swaps') getTrades()
+        else getCrossTrade()
     }
 
     const debouncedUserInput = debounce(handleChange)

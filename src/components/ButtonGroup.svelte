@@ -1,7 +1,8 @@
 <script>
     import Loading from './Loading.svelte'
-    import { rubicSDK, swapInfo, storeWalletProvider, walletAddress, isLoading, isApproveSwap, alert, menu, web3Modal } from '../stores.js'
+    import { rubicSDK, swapInfo, storeWalletProvider, walletAddress, isLoading, isApproveSwap, alert, menu, web3Modal, selectChain } from '../stores.js'
     import { configuration } from '../constants/rpc-providers';
+    import { NATIVE_TOKEN_ADDRESS } from '../constants/native-token-address';
     
     async function handleApprove() {
         $isLoading = true
@@ -146,7 +147,24 @@
             chainId,
             core: web3
         }
+
         $walletAddress = accounts[0].toLowerCase()
+        
+        if($swapInfo.fromToken != null){
+            let chain = $selectChain.chain
+            const web3Public = $rubicSDK.web3PublicService.getWeb3Public(chain.symbol)
+            
+            let bigNum
+            if($swapInfo.fromToken.address == NATIVE_TOKEN_ADDRESS){
+                bigNum = await web3Public.getBalance($walletAddress)              
+            }else{
+                bigNum = await web3Public.getBalance($walletAddress, $swapInfo.fromToken.address)            
+            }
+            
+            let balance = bigNum.dividedBy(Math.pow(10, $swapInfo.fromToken.decimals)).toNumber()
+            $swapInfo.fromToken = {...$swapInfo.fromToken, balance: Number.isInteger(balance) ? balance : balance.toFixed(4)}
+        }
+        
         const walletProvider = $storeWalletProvider
         let updateConfiguration = {...configuration, walletProvider};
         await $rubicSDK.updateConfiguration(updateConfiguration);
