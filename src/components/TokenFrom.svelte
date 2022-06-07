@@ -1,7 +1,7 @@
 <script>
     import { selectChain, swapInfo, menu, tokens } from '../stores.js'
     import SelectToken from './SelectToken.svelte'
-    import { getTrades, getCrossTrade, debounce } from '../common/utils';
+    import { getTrades, getCrossTrade, debounce, getTokens } from '../common/utils';
 
     async function handleSelectToken(){
         $selectChain.fromTo='from'

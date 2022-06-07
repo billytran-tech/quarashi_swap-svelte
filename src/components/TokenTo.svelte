@@ -1,6 +1,7 @@
 <script>
     import { selectChain, swapInfo, rubicSDK, menu, tokens } from '../stores.js'
     import SelectToken from './SelectToken.svelte'
+    import { getTokens } from '../common/utils';
     
     async function handleSelectToken(){
         $selectChain.fromTo='to'
@@ -12,7 +13,7 @@
             $tokens.page = $tokens.page + 1
             $tokens.isEnd = result.next == null ? true : false
         }
-        $selectChain.chain=$swapInfo.toChain
+        $selectChain.chain = $swapInfo.toChain
     }
 
 </script>

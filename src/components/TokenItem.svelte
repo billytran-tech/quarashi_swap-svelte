@@ -10,10 +10,13 @@
         //let price = await getPrice(token)
         //token = {...token, price};
         
-        if($selectChain.fromTo == 'from')
-            $swapInfo.fromToken=token
-        else
-            $swapInfo.toToken=token
+        if($selectChain.fromTo == 'from'){
+            $swapInfo.fromChain = $selectChain.chain
+            $swapInfo.fromToken = token
+        }else{
+            $swapInfo.toChain = $selectChain.chain
+            $swapInfo.toToken = token
+        }            
 
         if($menu == 'swaps') getTrades()
         else getCrossTrade()
