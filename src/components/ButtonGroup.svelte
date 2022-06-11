@@ -3,6 +3,7 @@
     import { rubicSDK, swapInfo, storeWalletProvider, walletAddress, isLoading, isApproveSwap, alert, menu, web3Modal, selectChain } from '../stores.js'
     import { configuration } from '../constants/rpc-providers';
     import { NATIVE_TOKEN_ADDRESS } from '../constants/native-token-address';
+    import { getTrades, getCrossTrade } from '../common/utils';
     
     async function handleApprove() {
         $isLoading = true
@@ -27,8 +28,7 @@
         else
             await $swapInfo.crossTrade.swap({onConfirm, onApprove});
 
-        $alert = 'Successful trade'
-        $isLoading = false        
+        $isLoading = false
     }
 
     function onApprove(hash){
@@ -70,7 +70,7 @@
             })
             localStorage.setItem($walletAddress, JSON.stringify(trades))
         }         
- 
+        $alert = 'Successful trade'
         document.getElementById("modal-trade-success").click()
     }
 
@@ -143,7 +143,8 @@
         //selectedAccount = accounts[0];
 
         $storeWalletProvider = {
-            address: '0xea1471b81311faad662094dca6865c57203e9af0',
+            //address: '0xea1471b81311faad662094dca6865c57203e9af0',
+            address: accounts[0].toLowerCase(),
             chainId,
             core: web3
         }
@@ -168,6 +169,11 @@
         const walletProvider = $storeWalletProvider
         let updateConfiguration = {...configuration, walletProvider};
         await $rubicSDK.updateConfiguration(updateConfiguration);
+    }
+    
+    async function handleRateUpdate(){
+        if($menu == 'swaps') getTrades()
+        else getCrossTrade()
     }
 </script>
 
@@ -208,12 +214,19 @@
                     </div>
                 {:else if $swapInfo.status == 3}
                     <div class="btn-status w-full rounded-full px-6 py-3 text-center" style="color: #C921CD">
-                        <!--<Loading />Minimum amount is ≈ {$swapInfo.crossTrade.minMaxAmountsErrors.minAmount.toNumber().toFixed(5)} {$swapInfo.fromToken.symbol}-->
-                        <Loading />Insufficient input
+                        {#if $swapInfo.minMaxAmountsErrors.minAmountError>0 }
+                            <Loading />Minimum amount is ≈ {$swapInfo.minMaxAmountsErrors.minAmountError} {$swapInfo.fromToken.symbol}
+                        {:else}
+                            <Loading />Maximum amount is ≈ {$swapInfo.minMaxAmountsErrors.maxAmountError} {$swapInfo.fromToken.symbol}
+                        {/if}
                     </div>
                 {:else if $swapInfo.status == 4}
                     <div class="btn-status w-full rounded-full px-6 py-3 text-center" style="color: #C921CD">
                         <Loading />Insufficient balance
+                    </div>
+                {:else if $swapInfo.status == 5}
+                    <div class="{$isLoading ? 'btn-status' : 'btn-secondary'} w-full rounded-full px-6 py-3 text-center relative" on:click={$isLoading ? {} : handleRateUpdate}>
+                        <Loading />Rate is updated, tap to get the latest rates
                     </div>
                 {/if}
                 

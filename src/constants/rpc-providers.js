@@ -28,4 +28,5 @@ export const configuration = {
             mainRpc: 'https://mainnet.aurora.dev'
         },
     },
+    providerAddress: '0xea1471b81311faad662094dca6865c57203e9af0'
 }

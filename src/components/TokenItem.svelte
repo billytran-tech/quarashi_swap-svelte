@@ -7,9 +7,6 @@
     export let i
 
     async function handleSelectToken() {
-        //let price = await getPrice(token)
-        //token = {...token, price};
-        
         if($selectChain.fromTo == 'from'){
             $swapInfo.fromChain = $selectChain.chain
             $swapInfo.fromToken = token
@@ -22,19 +19,6 @@
         else getCrossTrade()
 
         document.getElementById("btn_modal_token_list_close").click();
-    }
-
-    async function getPrice(_token){
-        const cryptoPriceApi = $rubicSDK.cryptoPriceApi;
-        let chain = $selectChain.chain
-        let price
-        if(_token.address == NATIVE_TOKEN_ADDRESS){
-            price = await cryptoPriceApi.getNativeCoinPrice(chain.symbol);
-        }else{
-            price = await cryptoPriceApi.getErc20TokenPrice({ address: _token.address, blockchain: chain.symbol });
-        }
-        
-        return price.toNumber() == NaN ? 0 : price.toNumber()
     }
 
     async function getBalance(_token) {
@@ -82,7 +66,6 @@
 </script>
 
 <div class="flex justify-between items-center gap-3 token-item p-2 rounded-lg" class:mt-5={i != 0} on:click="{handleSelectToken}">
-    <!--<img src="{'https://api.rubic.exchange/assets/'+token.chain+'/'+token.address+'/logo.png'}" alt="{token.symbol}" width="32" height="32">-->
     <img src="{token.image}" alt="{token.symbol}" width="32" height="32">
     <div class="flex-col flex-grow text-white">
         <div class="text-sm font-medium">{token.symbol}</div>
@@ -91,7 +74,6 @@
     {#if token.hasOwnProperty('balance') && token.balance > 0}
     <span class="text-white">{token.balance}</span>
     {/if}
-    <!--<img src="/star.png" alt="icon image" width="24" height="24">-->
     {#if isFavorite}
         <svg width="64" height="64" viewBox="0 0 64 64" fill="yellow" xmlns="http://www.w3.org/2000/svg" on:click|stopPropagation="{handleFavorite}">
             <path d="M39.8293 22.3723L40.0628 22.9589L40.6927 23.0003L61.4679 24.3666L45.5213 37.8856L45.0447 38.2897L45.199 38.8953L50.4287 59.4198L32.5343 48.1101L32 47.7724L31.4657 48.1101L13.5713 59.4198L18.8013 38.8943L18.9556 38.2887L18.4789 37.8846L2.53226 24.3668L23.3072 23.0005L23.9372 22.959L24.1707 22.3725L32 2.70389L39.8293 22.3723Z" stroke="yellow" stroke-width="3"></path>

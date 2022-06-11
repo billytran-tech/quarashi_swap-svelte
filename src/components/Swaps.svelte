@@ -7,8 +7,9 @@
     import DexList from './DexList.svelte';
     import CrossChain from './CrossChain.svelte';  
     import ButtonGroup from './ButtonGroup.svelte';
-    import { swapInfo, menu, tokens, storeWalletProvider, walletAddress } from '../stores.js';
-    import { getTokens } from '../common/utils';
+    import { swapInfo, menu, tokens, storeWalletProvider, walletAddress, isLoading } from '../stores.js';
+    import { getTokens, getTokenPrice } from '../common/utils';
+    import { PAGE_SIZE } from '../constants/constant';
     
     async function switchFromTo(){
         let chain = $swapInfo.fromChain
@@ -28,13 +29,27 @@
 
         $tokens.page = 0
         $tokens.isEnd = false
-        let result = await getTokens($swapInfo.fromChain.network, $tokens.page+1, 150)
+        let result = await getTokens($swapInfo.fromChain.network, $tokens.page+1, PAGE_SIZE)
         $tokens.tokens = result.results
         $tokens.page = $tokens.page + 1
         $tokens.isEnd = result.next == null ? true : false
     }
     
     let isTransactionDetails = false
+
+    setInterval(getTokenPrices, 10000);
+    async function getTokenPrices() {
+        if($swapInfo.fromToken && $swapInfo.toToken && $storeWalletProvider && $swapInfo.fromAmount>0){
+            let fromTokenPrice = await getTokenPrice($swapInfo.fromChain, $swapInfo.fromToken)
+            let toTokenPrice = await getTokenPrice($swapInfo.toChain, $swapInfo.toToken)
+            if($swapInfo.fromToken.usdPrice != fromTokenPrice || $swapInfo.toToken.usdPrice != toTokenPrice){
+                $swapInfo.fromToken.usdPrice = fromTokenPrice
+                $swapInfo.toToken.usdPrice = toTokenPrice
+                
+                if(!$isLoading) $swapInfo.status = 5
+            }            
+        }
+    }
 </script>
 
 <div class="flex flex-grow">

@@ -92,7 +92,8 @@
         //selectedAccount = accounts[0];
 
         $storeWalletProvider = {
-            address: '0xea1471b81311faad662094dca6865c57203e9af0',
+            //address: '0xea1471b81311faad662094dca6865c57203e9af0',
+            address: accounts[0].toLowerCase(),
             chainId,
             core: web3
         }

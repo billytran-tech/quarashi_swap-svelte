@@ -13,8 +13,6 @@
                 let isApprove = await $swapInfo.dex.trade.needApprove()
                 if(isApprove) $swapInfo.status = 1
                 else $swapInfo.status = 2
-
-                console.log($swapInfo.dex)
             }
         }
     }

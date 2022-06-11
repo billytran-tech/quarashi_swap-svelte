@@ -1,5 +1,6 @@
 import { get } from 'svelte/store';
 import { swapInfo, rubicSDK, isLoading, isTokenLoading } from '../stores.js'
+import { NATIVE_TOKEN_ADDRESS } from '../constants/native-token-address';
 
 export const getTrades = async () => {
     let storeSwapInfo = get(swapInfo)
@@ -40,14 +41,19 @@ export const getTrades = async () => {
         storeSwapInfo.dexes = dexes
         storeSwapInfo.dex = dexes[0].trade ? dexes[0] : null
 
+        console.log(storeSwapInfo.dex)
+
         if(storeSwapInfo.dex){
             storeSwapInfo.toAmount = storeSwapInfo.dex.amount
             storeSwapInfo.toPrice = storeSwapInfo.dex.price
 
-            console.log(storeSwapInfo.dex)
-            let isApprove = await storeSwapInfo.dex.trade.needApprove()
-            if(isApprove) storeSwapInfo.status = 1
-            else storeSwapInfo.status = 2
+            if(storeSwapInfo.fromAmount > storeSwapInfo.fromToken.balance){
+                storeSwapInfo.status = 4
+            }else{
+                let isApprove = await storeSwapInfo.dex.trade.needApprove()
+                if(isApprove) storeSwapInfo.status = 1
+                else storeSwapInfo.status = 2
+            }
         }
 
         storeIsLoading = false
@@ -79,16 +85,22 @@ export const getCrossTrade = async () => {
                 address: storeSwapInfo.toToken.address
             }
         );
-
-        storeSwapInfo.crossTrade = trade
-        if(storeSwapInfo.crossTrade){
-            storeSwapInfo.toAmount = storeSwapInfo.crossTrade.to.tokenAmount.toNumber()
-            storeSwapInfo.toPrice = storeSwapInfo.crossTrade.to.tokenAmount.toNumber() * storeSwapInfo.crossTrade.to.price.toNumber()
-            console.log(storeSwapInfo.crossTrade)
-
-            /*if(storeSwapInfo.crossTrade.minMaxAmountsErrors.minAmount){
-                storeSwapInfo.status = 3            
+        console.log(trade)
+                
+        if(trade){
+            //console.log(trade.trade.toTrade.provider.type)
+            if(trade.minAmountError || trade.maxAmountError){
+                storeSwapInfo.status = 3
+                
+                storeSwapInfo = {...storeSwapInfo, minMaxAmountsErrors: {
+                    minAmountError: trade.minAmountError ? trade.minAmountError.toNumber().toFixed(5) : 0,
+                    maxAmountError: trade.maxAmountError ? trade.maxAmountError.toNumber().toFixed(5) : 0
+                }}
             }else{
+                storeSwapInfo.crossTrade = trade.trade
+                storeSwapInfo.toAmount = storeSwapInfo.crossTrade.to.tokenAmount.toNumber()
+                storeSwapInfo.toPrice = storeSwapInfo.crossTrade.to.tokenAmount.toNumber() * storeSwapInfo.crossTrade.to.price.toNumber()
+
                 if(storeSwapInfo.fromAmount > storeSwapInfo.fromToken.balance){
                     storeSwapInfo.status = 4
                 }else{
@@ -96,17 +108,8 @@ export const getCrossTrade = async () => {
                     if(isApprove) storeSwapInfo.status = 1
                     else storeSwapInfo.status = 2
                 }
-            }*/
-            if(storeSwapInfo.fromAmount > storeSwapInfo.fromToken.balance){
-                storeSwapInfo.status = 4
-            }else{
-                let isApprove = await storeSwapInfo.crossTrade.needApprove()
-                if(isApprove) storeSwapInfo.status = 1
-                else storeSwapInfo.status = 2
             }
-        }else{
-            storeSwapInfo.status = 3
-        }                
+        }
 
         storeIsLoading = false
         isLoading.set(storeIsLoading)
@@ -166,6 +169,19 @@ export const getTokensByName = async (network, name) => {
     isTokenLoading.set(storeIsTokenLoading)
 
     return data
+}
+
+export const getTokenPrice = async (chain, token) =>{
+    let storeRubicSDK = get(rubicSDK)
+    const cryptoPriceApi = storeRubicSDK.cryptoPriceApi;
+    let price
+    if(token.address == NATIVE_TOKEN_ADDRESS){
+        price = await cryptoPriceApi.getNativeCoinPrice(chain.symbol);
+    }else{
+        price = await cryptoPriceApi.getErc20TokenPrice({ address: token.address, blockchain: chain.symbol });
+    }
+    
+    return price.toNumber() == NaN ? 0 : price.toNumber()
 }
 
 export const debounce = (func, delay = 350) => {

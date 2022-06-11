@@ -7,6 +7,7 @@
     import { rubicSDK, storeWalletProvider, tokens, swapInfo, web3Modal } from './stores';
     import { configuration } from './constants/rpc-providers';
     import { getTokens } from './common/utils';
+    import { PAGE_SIZE } from './constants/constant';
   
     export let url = '';
 
@@ -63,7 +64,7 @@
     }*/
 
     async function initTokens() {
-        let result = await getTokens($swapInfo.fromChain.network, $tokens.page+1, 150)
+        let result = await getTokens($swapInfo.fromChain.network, $tokens.page+1, PAGE_SIZE)
         $tokens.tokens = result.results
         $tokens.page = $tokens.page + 1
         $tokens.isEnd = result.next == null ? true : false

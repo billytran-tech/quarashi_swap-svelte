@@ -5,6 +5,7 @@
     import { chains } from '../constants/chains';
     import { isTokenLoading, tokens, selectChain, isFavoriteToken } from '../stores.js'
     import { getTokens, getTokensByAddress, getTokensByName, debounce } from '../common/utils';
+    import { PAGE_SIZE } from '../constants/constant';
 
     onMount(() => {
         //document.getElementById("modal-trade-success").click()
@@ -17,7 +18,7 @@
         
         if (list_tokens.offsetHeight + list_tokens.scrollTop >= list_tokens.scrollHeight) {  
             console.log('scrolled to bottom')
-            let result = await getTokens($selectChain.chain.network, $tokens.page+1, 150)
+            let result = await getTokens($selectChain.chain.network, $tokens.page+1, PAGE_SIZE)
             let arr = result.results == undefined ? [] : result.results
             $tokens.tokens = [...$tokens.tokens, ...arr]
             $tokens.page = $tokens.page + 1
@@ -30,7 +31,7 @@
         if(keyword.length == 0){
             $tokens.page = 0
             $tokens.isEnd = false
-            let result = await getTokens($selectChain.chain.network, $tokens.page+1, 150)
+            let result = await getTokens($selectChain.chain.network, $tokens.page+1, PAGE_SIZE)
             $tokens.tokens = result.results
             $tokens.page = $tokens.page + 1
             $tokens.isEnd = result.next == null ? true : false
@@ -61,7 +62,7 @@
         }else{
             $tokens.page = 0
             $tokens.isEnd = false
-            let result = await getTokens($selectChain.chain.network, $tokens.page+1, 150)
+            let result = await getTokens($selectChain.chain.network, $tokens.page+1, PAGE_SIZE)
             $tokens.tokens = result.results
             $tokens.page = $tokens.page + 1
             $tokens.isEnd = result.next == null ? true : false

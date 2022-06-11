@@ -2,13 +2,14 @@
     import { selectChain, swapInfo, menu, tokens } from '../stores.js'
     import SelectToken from './SelectToken.svelte'
     import { getTrades, getCrossTrade, debounce, getTokens } from '../common/utils';
+    import { PAGE_SIZE } from '../constants/constant';
 
     async function handleSelectToken(){
         $selectChain.fromTo='from'
         if($selectChain.chain != $swapInfo.fromChain){
             $tokens.page = 0
             $tokens.isEnd = false
-            let result = await getTokens($swapInfo.fromChain.network, $tokens.page+1, 150)
+            let result = await getTokens($swapInfo.fromChain.network, $tokens.page+1, PAGE_SIZE)
             $tokens.tokens = result.results
             $tokens.page = $tokens.page + 1
             $tokens.isEnd = result.next == null ? true : false
@@ -37,11 +38,6 @@
         if($swapInfo.fromToken == null){
             $swapInfo.fromPrice = 0
         }else{
-            /*if($swapInfo.fromToken.hasOwnProperty('price')){
-                $swapInfo.fromPrice = $swapInfo.fromAmount * $swapInfo.fromToken.price
-            }else{
-                $swapInfo.fromPrice = 0
-            }*/
             $swapInfo.fromPrice = $swapInfo.fromAmount * $swapInfo.fromToken.usdPrice
         }        
     }
