@@ -152,7 +152,7 @@
         $walletAddress = accounts[0].toLowerCase()
         
         if($swapInfo.fromToken != null){
-            let chain = $selectChain.chain
+            let chain = $swapInfo.fromChain
             const web3Public = $rubicSDK.web3PublicService.getWeb3Public(chain.symbol)
             
             let bigNum

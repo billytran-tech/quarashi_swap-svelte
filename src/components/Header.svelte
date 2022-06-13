@@ -101,12 +101,12 @@
         $walletAddress = accounts[0].toLowerCase()
         
         if($swapInfo.fromToken != null){
-            let chain = $selectChain.chain
+            let chain = $swapInfo.fromChain
             const web3Public = $rubicSDK.web3PublicService.getWeb3Public(chain.symbol)
             
             let bigNum
             if($swapInfo.fromToken.address == NATIVE_TOKEN_ADDRESS){
-                bigNum = await web3Public.getBalance($walletAddress)              
+                bigNum = await web3Public.getBalance($walletAddress)
             }else{
                 bigNum = await web3Public.getBalance($walletAddress, $swapInfo.fromToken.address)            
             }
@@ -127,11 +127,12 @@
         <a href="#" class="normal-case text-xl text-white ml-4">QUARASHI</a>        
     </div>
     <div class="navbar-center hidden lg:flex">
-        <div on:click={onSwaps} class="btn-primary rounded-full px-6 py-3 {$menu=='swaps' ? 'active' : ''}">Swaps</div>
-        <div on:click={onMultichain} class="btn-primary rounded-full px-6 py-3 ml-6 {$menu=='multichain' ? 'active' : ''}">Multi-Chain</div>
+        <div on:click={onSwaps} class="btn-primary rounded-full px-6 py-3 {$menu=='swaps' || $menu=='multichain' ? 'active' : ''}">Swaps</div>
+        <!--<div on:click={onMultichain} class="btn-primary rounded-full px-6 py-3 ml-6 {$menu=='multichain' ? 'active' : ''}">Multi-Chain</div>-->
+        <div on:click="{() => $menu = 'my-trades'}" class="btn-primary rounded-full px-6 py-3 ml-6 {$menu=='my-trades' ? 'active' : ''}">My Trades</div>
     </div>
     <div class="navbar-end">
-        <div on:click="{() => $menu = 'my-trades'}" class="btn-primary rounded-full px-6 py-3 {$menu=='my-trades' ? 'active' : ''}">My Trades</div>
+        <!--<div on:click="{() => $menu = 'my-trades'}" class="btn-primary rounded-full px-6 py-3 {$menu=='my-trades' ? 'active' : ''}">My Trades</div>-->
         {#if $walletAddress==null}
         <label for="modal-connect-wallet1" class="btn-secondary rounded-full px-6 py-3 ml-6" on:click="{handleConnectWallet}">Connect Wallet</label>
         {:else}
