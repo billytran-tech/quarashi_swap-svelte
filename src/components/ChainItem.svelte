@@ -38,7 +38,7 @@
 
 </script>
 
-<div class="chain-item px-2 py-2 rounded-lg" style="background: rgba(11, 11, 18, 0.5);" class:select-item={chain.label == $selectChain.chain.label} on:click="{handleSelectChain}">
+<div class="chain-item px-2 py-2 rounded-lg" style="background: rgba(11, 11, 18, 0.5); min-width: 5rem" class:select-item={chain.label == $selectChain.chain.label} on:click="{handleSelectChain}">
     <div class="flex justify-center">
         <img src="{'/chain-logos/'+chain.label+'.png'}" alt="image" width="30" height="30">
     </div>

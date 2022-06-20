@@ -76,7 +76,7 @@
     <Alert />
     <div class="flex flex-col" style="min-height: 100vh;">
         <Header />
-        <div class="flex flex-grow">
+        <div class="flex flex-grow" style="padding: 0 20px">
             <Route path="/"><Home /></Route>
         </div>
         <Footer />

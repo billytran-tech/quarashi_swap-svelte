@@ -52,156 +52,155 @@
     }
 </script>
 
-<div class="flex flex-grow">
-    <div class="flex flex-col w-full">
-        <div class="card">
-            <div class="card-body">
-                <div class="flex justify-between">
-                    <span class="text-white">Select tokens:</span>
-                    <a href="#"><img src="/icon_slipppage_tolerance.png" alt="icon image" width="24" height="24"></a>
-                </div>
-                
-                <div class="grid grid-cols-3 mt-5 px-5 py-3 net-section rounded-xl">
-                    <div class="flex items-center">
-                        <SelectChain  chain={$swapInfo.fromChain}/>
-                    </div>                    
-                    <div class="flex justify-center">
-                        <div class="rounded-full p-2" style="background: rgba(11, 11, 18, 0.8); width: 38px">
-                            <img src="/net_exchange.png" alt="icon image" width="24" height="24">
-                        </div>
+<div class="flex flex-col w-full">
+    <div class="card">
+        <div class="card-body">
+            <div class="flex justify-between">
+                <span class="text-white">Select tokens:</span>
+                <!--<a href="#"><img src="/icon_slipppage_tolerance.png" alt="icon image" width="24" height="24"></a>-->
+            </div>
+            
+            <div class="flex justify-between mt-5 px-5 py-3 net-section rounded-xl">
+                <div class="flex items-center">
+                    <SelectChain  chain={$swapInfo.fromChain}/>
+                </div>                    
+                <div class="flex justify-center">
+                    <div class="rounded-full p-2" style="background: rgba(11, 11, 18, 0.8); width: 2.2rem">
+                        <img src="/net_exchange.png" alt="icon image" width="24" height="24">
                     </div>
-                    <div class="flex items-center flex-row-reverse">
-                        <SelectChain  chain={$swapInfo.toChain}/>
-                    </div>                    
                 </div>
-                
-                <div class="mt-10">
-                    <TokenFrom />
+                <div class="flex items-center flex-row-reverse">
+                    <SelectChain  chain={$swapInfo.toChain}/>
+                </div>                    
+            </div>
+            
+            <div class="mt-10">
+                <TokenFrom />
 
-                    <div class="flex items-center my-5">
-                        <div class="custom-divider"></div>
-                        <div class="rounded-full p-2" style="background: rgba(255, 255, 255, 0.1);">
-                            <a href="#" on:click={switchFromTo}><img src="/coin_exchange.png" alt="icon image"></a>
-                        </div>
-                        <div class="custom-divider"></div>
+                <div class="flex items-center my-5">
+                    <div class="custom-divider"></div>
+                    <div class="rounded-full p-2" style="background: rgba(255, 255, 255, 0.1);">
+                        <a href="#" on:click={switchFromTo}><img src="/coin_exchange.png" alt="icon image"></a>
                     </div>
-
-                    <TokenTo />
+                    <div class="custom-divider"></div>
                 </div>
 
-                {#if $menu == 'swaps'}
-                    {#if $swapInfo.dex && $swapInfo.dexes.length > 0}
-                        <div class="mt-10">                    
-                            <DexList />                                        
-                        </div>
-                    {/if}
-                {:else}
-                    {#if $swapInfo.crossTrade}
-                        <div class="mt-10">                    
-                            <CrossChain />                                        
-                        </div>
-                    {/if}
-                {/if}                
+                <TokenTo />
+            </div>
 
-                <ButtonGroup />                
-            </div>            
-        </div>
-
-        {#if $menu == 'swaps'}
-            {#if $swapInfo.dex && $swapInfo.dexes.length > 0}
-                {#if isTransactionDetails}
-                    <div class="card" style="margin-top: 20px;">
-                        <div class="card-body">
-                            <div class="text-center" style="color: #C921CD; cursor: pointer" on:click="{() => isTransactionDetails = false}"><i class="fa-solid fa-angle-up"></i>&nbsp;&nbsp; Transaction details</div>
-                            <div class="my-3" style="border-top: 1px solid #383636;"></div>
-                            <div class="flex justify-between">
-                                <span class="text-white">Minimum received</span>
-                                <span class="text-white">{$swapInfo.dex.trade.toTokenAmountMin.tokenAmount.toFixed(5)} {$swapInfo.toToken.symbol}</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-white">Price impact</span>
-                                <span class="text-white">{$swapInfo.dex.trade.from.calculatePriceImpactPercent($swapInfo.dex.trade.to) < 0.01 ? '<0.01' : $swapInfo.dex.trade.from.calculatePriceImpactPercent($swapInfo.dex.trade.to)}%</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-white">Slippage</span>
-                                <span class="text-white">{$swapInfo.dex.trade.slippageTolerance*100}%</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-white">Rate</span>
-                                <span class="text-white">1 {$swapInfo.fromToken.symbol} = {($swapInfo.fromToken.usdPrice/$swapInfo.toToken.usdPrice).toFixed(5)} {$swapInfo.toToken.symbol}</span>
-                            </div>
-                            {#if $swapInfo.dex.trade.path}
-                                <div class="my-3" style="border-top: 1px solid #383636;"></div>
-                                <div class="flex justify-between">
-                                    <span class="text-white">Route</span>
-                                    <div>
-                                        {#each $swapInfo.dex.trade.path as p, i}
-                                            <span class="text-white">{p.symbol}
-                                            {#if i != $swapInfo.dex.trade.path.length-1}
-                                                <i class="fa-solid fa-angle-right" style="color: #C921CD;"></i>
-                                            {/if}
-                                            </span>
-                                        {/each}
-                                    </div>
-                                </div>
-                            {/if}
-                        </div>
+            {#if $menu == 'swaps'}
+                {#if $swapInfo.dex && $swapInfo.dexes.length > 0}
+                    <div class="mt-10">                    
+                        <DexList />                                        
                     </div>
-                {:else}
-                    <div class="text-center mt-5" style="color: #C921CD; cursor: pointer" on:click="{() => isTransactionDetails = true}"><i class="fa-solid fa-angle-down"></i>&nbsp;&nbsp; Transaction details</div>
                 {/if}
-            {/if}
-        {:else}
-            {#if $swapInfo.crossTrade}
-                {#if isTransactionDetails}
-                    <div class="card" style="margin-top: 20px;">
-                        <div class="card-body">
-                            <div class="text-center" style="color: #C921CD; cursor: pointer" on:click="{() => isTransactionDetails = false}"><i class="fa-solid fa-angle-up"></i>&nbsp;&nbsp; Transaction details</div>
-                            <div class="my-3" style="border-top: 1px solid #383636;"></div>
-                            <div class="flex justify-between">
-                                <span class="text-white">Network fee</span>
-                                <span class="text-white">{$swapInfo.crossTrade.cryptoFeeToken._weiAmount.dividedBy(Math.pow(10, $swapInfo.crossTrade.cryptoFeeToken.decimals)).toNumber().toFixed(5)} {$swapInfo.crossTrade.cryptoFeeToken.symbol} ≈ ${($swapInfo.crossTrade.cryptoFeeToken._weiAmount.dividedBy(Math.pow(10, $swapInfo.crossTrade.cryptoFeeToken.decimals)).toNumber() * $swapInfo.crossTrade.cryptoFeeToken._price.toNumber()).toFixed(3)}</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-white">Protocol fee</span>
-                                <span class="text-white">0.3% ≈ {$swapInfo.crossTrade.transitFeeToken._weiAmount.dividedBy(Math.pow(10, $swapInfo.crossTrade.transitFeeToken.decimals)).toNumber().toFixed(5)} USDC</span>
-                            </div>
-                            <div class="my-3" style="border-top: 1px solid #383636;"></div>
-                            <div class="flex justify-between">
-                                <span class="text-white">Price impact in source network</span>
-                                <span class="text-white">{$swapInfo.crossTrade.priceImpactData.priceImpactFrom < 0.01 || $swapInfo.crossTrade.priceImpactData.priceImpactFrom == null ? '<0.01' : $swapInfo.crossTrade.priceImpactData.priceImpactFrom}%</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-white">Price impact in target network</span>
-                                <span class="text-white">{$swapInfo.crossTrade.priceImpactData.priceImpactTo < 0.01 || $swapInfo.crossTrade.priceImpactData.priceImpactTo == null ? '<0.01' : $swapInfo.crossTrade.priceImpactData.priceImpactTo}%</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-white">Minimum received</span>
-                                <span class="text-white">{$swapInfo.crossTrade.toTokenAmountMin.toFixed(5)} {$swapInfo.toToken.symbol}</span>
-                            </div>
-                            <div class="my-3" style="border-top: 1px solid #383636;"></div>
-                            <div class="flex justify-between">
-                                <span class="text-white">You will receive {$swapInfo.toChain.symbol} tokens at this address</span>
-                                <span class="text-white">{$walletAddress.substring(0, 5)+'...'+$walletAddress.substring($walletAddress.length-3)} <a href="{$swapInfo.toChain.scan_url + '/address/' + $walletAddress}" target="_blank" style="color: #C921CD;"><i class="fa-solid fa-chart-simple"></i></a></span>
-                            </div>
-                        </div>
+            {:else}
+                {#if $swapInfo.crossTrade}
+                    <div class="mt-10">                    
+                        <CrossChain />                                        
                     </div>
-                {:else}
-                    <div class="text-center mt-5" style="color: #C921CD; cursor: pointer" on:click="{() => isTransactionDetails = true}"><i class="fa-solid fa-angle-down"></i>&nbsp;&nbsp; Transaction details</div>
                 {/if}
-            {/if}
-        {/if}                
+            {/if}                
 
-        <TokensListModal />                
-        <TradeSuccessModal />
+            <ButtonGroup />                
+        </div>            
     </div>
+
+    {#if $menu == 'swaps'}
+        {#if $swapInfo.dex && $swapInfo.dexes.length > 0}
+            {#if isTransactionDetails}
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-body">
+                        <div class="text-center" style="color: #C921CD; cursor: pointer" on:click="{() => isTransactionDetails = false}"><i class="fa-solid fa-angle-up"></i>&nbsp;&nbsp; Transaction details</div>
+                        <div class="my-3" style="border-top: 1px solid #383636;"></div>
+                        <div class="flex justify-between">
+                            <span class="text-white">Minimum received</span>
+                            <span class="text-white">{$swapInfo.dex.trade.toTokenAmountMin.tokenAmount.toFixed(5)} {$swapInfo.toToken.symbol}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white">Price impact</span>
+                            <span class="text-white">{$swapInfo.dex.trade.from.calculatePriceImpactPercent($swapInfo.dex.trade.to) < 0.01 ? '<0.01' : $swapInfo.dex.trade.from.calculatePriceImpactPercent($swapInfo.dex.trade.to)}%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white">Slippage</span>
+                            <span class="text-white">{$swapInfo.dex.trade.slippageTolerance*100}%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white">Rate</span>
+                            <span class="text-white">1 {$swapInfo.fromToken.symbol} = {($swapInfo.fromToken.usdPrice/$swapInfo.toToken.usdPrice).toFixed(5)} {$swapInfo.toToken.symbol}</span>
+                        </div>
+                        {#if $swapInfo.dex.trade.path}
+                            <div class="my-3" style="border-top: 1px solid #383636;"></div>
+                            <div class="flex justify-between">
+                                <span class="text-white">Route</span>
+                                <div>
+                                    {#each $swapInfo.dex.trade.path as p, i}
+                                        <span class="text-white">{p.symbol}
+                                        {#if i != $swapInfo.dex.trade.path.length-1}
+                                            <i class="fa-solid fa-angle-right" style="color: #C921CD;"></i>
+                                        {/if}
+                                        </span>
+                                    {/each}
+                                </div>
+                            </div>
+                        {/if}
+                    </div>
+                </div>
+            {:else}
+                <div class="text-center mt-5" style="color: #C921CD; cursor: pointer" on:click="{() => isTransactionDetails = true}"><i class="fa-solid fa-angle-down"></i>&nbsp;&nbsp; Transaction details</div>
+            {/if}
+        {/if}
+    {:else}
+        {#if $swapInfo.crossTrade}
+            {#if isTransactionDetails}
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-body">
+                        <div class="text-center" style="color: #C921CD; cursor: pointer" on:click="{() => isTransactionDetails = false}"><i class="fa-solid fa-angle-up"></i>&nbsp;&nbsp; Transaction details</div>
+                        <div class="my-3" style="border-top: 1px solid #383636;"></div>
+                        <div class="flex justify-between">
+                            <span class="text-white">Network fee</span>
+                            <span class="text-white">{$swapInfo.crossTrade.cryptoFeeToken._weiAmount.dividedBy(Math.pow(10, $swapInfo.crossTrade.cryptoFeeToken.decimals)).toNumber().toFixed(5)} {$swapInfo.crossTrade.cryptoFeeToken.symbol} ≈ ${($swapInfo.crossTrade.cryptoFeeToken._weiAmount.dividedBy(Math.pow(10, $swapInfo.crossTrade.cryptoFeeToken.decimals)).toNumber() * $swapInfo.crossTrade.cryptoFeeToken._price.toNumber()).toFixed(3)}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white">Protocol fee</span>
+                            <span class="text-white">0.3% ≈ {$swapInfo.crossTrade.transitFeeToken._weiAmount.dividedBy(Math.pow(10, $swapInfo.crossTrade.transitFeeToken.decimals)).toNumber().toFixed(5)} USDC</span>
+                        </div>
+                        <div class="my-3" style="border-top: 1px solid #383636;"></div>
+                        <div class="flex justify-between">
+                            <span class="text-white">Price impact in source network</span>
+                            <span class="text-white">{$swapInfo.crossTrade.priceImpactData.priceImpactFrom < 0.01 || $swapInfo.crossTrade.priceImpactData.priceImpactFrom == null ? '<0.01' : $swapInfo.crossTrade.priceImpactData.priceImpactFrom}%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white">Price impact in target network</span>
+                            <span class="text-white">{$swapInfo.crossTrade.priceImpactData.priceImpactTo < 0.01 || $swapInfo.crossTrade.priceImpactData.priceImpactTo == null ? '<0.01' : $swapInfo.crossTrade.priceImpactData.priceImpactTo}%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white">Minimum received</span>
+                            <span class="text-white">{$swapInfo.crossTrade.toTokenAmountMin.toFixed(5)} {$swapInfo.toToken.symbol}</span>
+                        </div>
+                        <div class="my-3" style="border-top: 1px solid #383636;"></div>
+                        <div class="flex justify-between">
+                            <span class="text-white">You will receive {$swapInfo.toChain.symbol} tokens at this address</span>
+                            <span class="text-white">{$walletAddress.substring(0, 5)+'...'+$walletAddress.substring($walletAddress.length-3)} <a href="{$swapInfo.toChain.scan_url + '/address/' + $walletAddress}" target="_blank" style="color: #C921CD;"><i class="fa-solid fa-chart-simple"></i></a></span>
+                        </div>
+                    </div>
+                </div>
+            {:else}
+                <div class="text-center mt-5" style="color: #C921CD; cursor: pointer" on:click="{() => isTransactionDetails = true}"><i class="fa-solid fa-angle-down"></i>&nbsp;&nbsp; Transaction details</div>
+            {/if}
+        {/if}
+    {/if}                
+
+    <TokensListModal />                
+    <TradeSuccessModal />
 </div>
 
 <style>
     .card {
         background: rgba(8, 8, 8, 0.8);
         margin:0 auto;
-        min-width: 600px;
+        max-width: 600px;
+        width: 100%;
     }
 
     .net-section {

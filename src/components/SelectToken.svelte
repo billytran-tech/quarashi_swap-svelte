@@ -21,7 +21,7 @@
     }
 </script>
 
-<div class="flex items-center gap-2 select-token rounded-full px-4 py-2 select-token">
+<div class="flex items-center gap-2 select-token rounded-full px-4 py-2 select-token" style="width: fit-content">
     <img src="{token.image}" alt="{token.symbol}" width="20" height="20">
     <span>{token.symbol}</span>
     <div class="flex items-center justify-center cancel-token p-1" on:click="{handleCancelToken}"><span>✕</span></div>

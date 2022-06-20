@@ -6,7 +6,7 @@
     import { configuration } from '../constants/rpc-providers';
     import { NATIVE_TOKEN_ADDRESS } from '../constants/native-token-address';
     
-    function onSwaps(){
+    function onSwaps(e){
         $menu='swaps'
         $swapInfo.fromChain = chains[0]
         $swapInfo.fromToken = null
@@ -20,6 +20,8 @@
         $swapInfo.dex = null
         $swapInfo.crossTrade =null
         $swapInfo.status = 0
+
+        e.target.blur()
     }
 
     function onMultichain(){
@@ -36,6 +38,11 @@
         $swapInfo.dex = null
         $swapInfo.crossTrade =null
         $swapInfo.status = 0
+    }
+
+    function onMyTrades(e) {
+        $menu = 'my-trades'
+        e.target.blur()
     }
 
     function handleLogout() {
@@ -121,7 +128,7 @@
     }
 </script>
 
-<div class="navbar bg-transparent z-10 p-8">
+<div class="navbar bg-transparent z-10 p-8" id="header">
     <div class="navbar-start">
         <img src="/logo.png" alt="icon image" width="24" height="24">
         <a href="#" class="normal-case text-xl text-white ml-4">QUARASHI</a>        
@@ -129,30 +136,30 @@
     <div class="navbar-center hidden lg:flex">
         <div on:click={onSwaps} class="btn-primary rounded-full px-6 py-3 {$menu=='swaps' || $menu=='multichain' ? 'active' : ''}">Swaps</div>
         <!--<div on:click={onMultichain} class="btn-primary rounded-full px-6 py-3 ml-6 {$menu=='multichain' ? 'active' : ''}">Multi-Chain</div>-->
-        <div on:click="{() => $menu = 'my-trades'}" class="btn-primary rounded-full px-6 py-3 ml-6 {$menu=='my-trades' ? 'active' : ''}">My Trades</div>
+        <div on:click="{onMyTrades}" class="btn-primary rounded-full px-6 py-3 ml-6 {$menu=='my-trades' ? 'active' : ''}">My Trades</div>
     </div>
     <div class="navbar-end">
         <!--<div on:click="{() => $menu = 'my-trades'}" class="btn-primary rounded-full px-6 py-3 {$menu=='my-trades' ? 'active' : ''}">My Trades</div>-->
         {#if $walletAddress==null}
-        <label for="modal-connect-wallet1" class="btn-secondary rounded-full px-6 py-3 ml-6" on:click="{handleConnectWallet}">Connect Wallet</label>
+        <label for="modal-connect-wallet1" class="btn-secondary rounded-full text-center px-6 py-3 ml-6" on:click="{handleConnectWallet}">Connect Wallet</label>
         {:else}
         <div class="dropdown dropdown-end">
             <label tabindex="0" class="btn-secondary rounded-full px-6 py-3 ml-6">
                 {$walletAddress.substring(0, 5)+'...'+$walletAddress.substring($walletAddress.length-3)}
             </label>
-            <ul tabindex="0" class="menu menu-compact dropdown-content mt-3 p-2 shadow bg-black rounded-box w-52">                
-                <li class="text-red-500"><a on:click="{handleLogout}">Logout</a></li>
+            <ul tabindex="0" class="menu menu-compact dropdown-content mt-3 p-2 shadow rounded-box w-52" style="background: #C921CD;">                
+                <li><a on:click="{handleLogout}">Logout</a></li>
             </ul>
         </div>
         {/if}
-        <a href="#" class="ml-6"><img src="/setting.png" alt="icon image" width="24" height="24"></a>
+        <!--<a href="#" class="ml-6"><img src="/setting.png" alt="icon image" width="24" height="24"></a>-->
         <div class="dropdown dropdown-end">
             <label tabindex="0" class="btn btn-ghost lg:hidden">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="rgb(255, 255, 255)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /></svg>
             </label>
-            <ul tabindex="0" class="menu menu-compact dropdown-content mt-3 p-2 shadow bg-base-100 rounded-box w-52">
-                <li><a>Item 1</a></li>
-                <li><a>Item 3</a></li>
+            <ul tabindex="0" class="menu menu-compact dropdown-content mt-3 p-2 shadow rounded-box w-52" style="background: #C921CD;">
+                <li><a href="#" on:click={onSwaps}>Swaps</a></li>
+                <li><a href="#" on:click={onMyTrades}>My Trades</a></li>
             </ul>
         </div>        
     </div>
@@ -166,5 +173,8 @@
     }
     .btn-secondary {
         cursor: pointer;
+    }
+    .dropdown-content li {
+        color: white;
     }
 </style>

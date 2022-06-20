@@ -97,7 +97,7 @@
         </div>
         <div class="flex gap-5 mt-5">
             <div class="w-2/5 rounded-lg" id="list_chains">
-                <div class="grid grid-cols-2 gap-3 p-4">
+                <div class="flex flex-wrap justify-between gap-3 p-4">
                     {#each chains as chain}
                     <ChainItem {chain} />
                     {/each} 
