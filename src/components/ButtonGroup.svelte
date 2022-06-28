@@ -228,6 +228,10 @@
                     <div class="{$isLoading ? 'btn-status' : 'btn-secondary'} w-full rounded-full px-6 py-3 text-center relative" on:click={$isLoading ? {} : handleRateUpdate}>
                         <Loading />Rate is updated, tap to get the latest rates
                     </div>
+                {:else if $swapInfo.status == 6}
+                    <div class="btn-status w-full rounded-full px-6 py-3 text-center" style="color: #C921CD">
+                        <Loading />{$swapInfo.error.message}
+                    </div>
                 {/if}
                 
             {/if}
