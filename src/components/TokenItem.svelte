@@ -13,6 +13,10 @@
     export let token;
     export let i;
 
+    if ($storeWalletProvider && $walletAddress) {
+        getBalance(token)
+    }
+
     async function handleSelectToken() {
         if ($selectChain.fromTo == "from") {
             $swapInfo.fromChain = $selectChain.chain;
@@ -77,7 +81,7 @@
     let isFavorite = false;
     $: {
         if ($storeWalletProvider && $walletAddress) {
-            getBalance(token);
+            if(!token.hasOwnProperty('balance')) getBalance(token);
         }
 
         let json = localStorage.getItem("favorites");

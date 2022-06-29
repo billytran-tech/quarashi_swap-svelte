@@ -32,17 +32,17 @@
             $tokens.page = 0
             $tokens.isEnd = false
             let result = await getTokens($selectChain.chain.network, $tokens.page+1, PAGE_SIZE)
-            $tokens.tokens = result.results
+            $tokens.tokens = [...[], ...result.results]
             $tokens.page = $tokens.page + 1
             $tokens.isEnd = result.next == null ? true : false
         }else if(keyword.includes("0x") && keyword.length == 42){
             let result = await getTokensByAddress($selectChain.chain.network, keyword)
-            $tokens.tokens = result
+            $tokens.tokens = [...[], ...result.results]
             $tokens.page = 0
             $tokens.isEnd = false
         }else{
             let result = await getTokensByName($selectChain.chain.network, keyword)
-            $tokens.tokens = result
+            $tokens.tokens = [...[], ...result.results]
             $tokens.page = 0
             $tokens.isEnd = false
         }        
@@ -58,12 +58,13 @@
             if(json) favorites = JSON.parse(json)
             $tokens.page = 0
             $tokens.isEnd = false
-            $tokens.tokens = favorites.filter((f) => f.blockchainNetwork == $selectChain.chain.network)
+            let filters = favorites.filter((f) => f.blockchainNetwork == $selectChain.chain.network)
+            $tokens.tokens = [...[], ...filters]
         }else{
             $tokens.page = 0
             $tokens.isEnd = false
             let result = await getTokens($selectChain.chain.network, $tokens.page+1, PAGE_SIZE)
-            $tokens.tokens = result.results
+            $tokens.tokens = [...[], ...result.results]
             $tokens.page = $tokens.page + 1
             $tokens.isEnd = result.next == null ? true : false
         }

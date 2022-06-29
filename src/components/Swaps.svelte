@@ -42,7 +42,7 @@
             $tokens.page + 1,
             PAGE_SIZE
         );
-        $tokens.tokens = result.results;
+        $tokens.tokens = [...[], ...result.results]
         $tokens.page = $tokens.page + 1;
         $tokens.isEnd = result.next == null ? true : false;
     }
