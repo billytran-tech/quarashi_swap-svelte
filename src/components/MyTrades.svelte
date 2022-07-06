@@ -37,7 +37,7 @@
                                     <td>
                                         <a href="{trade.scan + '/tx/' + trade.hash}" class="flex justify-center items-center">
                                             <i class="fa-regular fa-circle-dot" style="color: #C921CD"></i>&nbsp;
-                                            Completed&nbsp;
+                                            {trade.status}&nbsp;
                                             <i class="fa-solid fa-chart-simple" style="color: #C921CD"></i>
                                         </a>
                                     </td>

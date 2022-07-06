@@ -44,3 +44,4 @@ export const isApproveSwap = writable(true)
 export const isFavoriteToken = writable(false)
 
 export const web3Modal = writable(null)
+export const web3 = writable(null)

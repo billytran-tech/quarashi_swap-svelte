@@ -14,7 +14,7 @@
     export let i;
 
     if ($storeWalletProvider && $walletAddress) {
-        getBalance(token)
+        getBalance(token);
     }
 
     async function handleSelectToken() {
@@ -39,22 +39,31 @@
         );
 
         let bigNum;
-        if (_token.address == NATIVE_TOKEN_ADDRESS) {
-            bigNum = await web3Public.getBalance($walletAddress);
-        } else {
-            bigNum = await web3Public.getBalance(
-                $walletAddress,
-                _token.address
-            );
-        }
+        try {
+            if (_token.address == NATIVE_TOKEN_ADDRESS) {
+                bigNum = await web3Public.getBalance($walletAddress);
+            } else {
+                bigNum = await web3Public.getBalance(
+                    $walletAddress,
+                    _token.address
+                );
+            }
 
-        let balance = bigNum
-            .dividedBy(Math.pow(10, _token.decimals))
-            .toNumber();
-        token = {
-            ..._token,
-            balance: Number.isInteger(balance) ? balance : balance.toFixed(4),
-        };
+            let balance = bigNum
+                .dividedBy(Math.pow(10, _token.decimals))
+                .toNumber();
+            token = {
+                ..._token,
+                balance: Number.isInteger(balance)
+                    ? balance
+                    : balance.toFixed(4),
+            };
+        } catch (err) {
+            token = {
+                ..._token,
+                balance: 0,
+            };
+        }
     }
 
     function handleFavorite() {
@@ -81,7 +90,7 @@
     let isFavorite = false;
     $: {
         if ($storeWalletProvider && $walletAddress) {
-            if(!token.hasOwnProperty('balance')) getBalance(token);
+            if (!token.hasOwnProperty("balance")) getBalance(token);
         }
 
         let json = localStorage.getItem("favorites");

@@ -1,7 +1,7 @@
 <script>
     import { Link } from 'svelte-routing';
     import ConnectWalletModal from './ConnectWalletModal.svelte';
-    import { menu, storeWalletProvider, walletAddress, swapInfo, web3Modal, rubicSDK, selectChain } from '../stores.js'
+    import { menu, storeWalletProvider, walletAddress, swapInfo, web3Modal, rubicSDK, web3 } from '../stores.js'
     import { chains } from '../constants/chains';
     import { configuration } from '../constants/rpc-providers';
     import { NATIVE_TOKEN_ADDRESS } from '../constants/native-token-address';
@@ -81,18 +81,18 @@
 
     async function fetchAccountData() {
         // Get a Web3 instance for the wallet
-        const web3 = new Web3(provider);
+        $web3 = new Web3(provider);
 
-        console.log("Web3 instance is", web3);
+        console.log("Web3 instance is", $web3);
 
         // Get connected chain id from Ethereum node
-        const chainId = await web3.eth.getChainId();
+        const chainId = await $web3.eth.getChainId();
         // Load chain information over an HTTP API
         const chainData = evmChains.getChain(chainId);
         //document.querySelector("#network-name").textContent = chainData.name;
 
         // Get list of accounts of the connected wallet
-        const accounts = await web3.eth.getAccounts();
+        const accounts = await $web3.eth.getAccounts();
 
         // MetaMask does not give you all accounts, only the selected account
         console.log("Got accounts", accounts);
@@ -102,7 +102,7 @@
             //address: '0xea1471b81311faad662094dca6865c57203e9af0',
             address: accounts[0].toLowerCase(),
             chainId,
-            core: web3
+            core: $web3
         }
 
         $walletAddress = accounts[0].toLowerCase()

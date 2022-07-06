@@ -1,6 +1,7 @@
 import { get } from 'svelte/store';
-import { swapInfo, rubicSDK, isLoading, isTokenLoading } from '../stores.js'
+import { swapInfo, rubicSDK, isLoading, isTokenLoading, alert } from '../stores.js'
 import { NATIVE_TOKEN_ADDRESS } from '../constants/native-token-address';
+import { TRADE_TYPE } from '../constants/trade-type'
 
 export const getTrades = async () => {
     let storeSwapInfo = get(swapInfo)
@@ -9,51 +10,74 @@ export const getTrades = async () => {
 
     const blockchain = storeSwapInfo.fromChain.symbol
     let trades = []
+    const options = {
+        disabledProviders: [TRADE_TYPE.ZRX_ETHEREUM]
+    }
 
     if (storeSwapInfo.fromToken != null && storeSwapInfo.toToken != null && storeSwapInfo.fromAmount > 0) {
         storeIsLoading = true
         isLoading.set(storeIsLoading)
 
-        trades = await storeRubicSDK.instantTrades.calculateTrade(
-            {
-                blockchain,
-                address: storeSwapInfo.fromToken.address
-            },
-            storeSwapInfo.fromAmount,
-            storeSwapInfo.toToken.address
-        );
+        try {
+            trades = await storeRubicSDK.instantTrades.calculateTrade(
+                {
+                    blockchain,
+                    address: storeSwapInfo.fromToken.address
+                },
+                storeSwapInfo.fromAmount,
+                storeSwapInfo.toToken.address,
+                options
+            );
 
-        let dexes = []
-        storeSwapInfo.fromChain.dexes.forEach(dex => {
-            let trade = trades.find(t => t.type == dex.type);
-            dexes.push({
-                name: dex.name,
-                type: dex.type,
-                trade: trade,
-                amount: trade ? trade.to.tokenAmount.toNumber() : 0,
-                price: trade ? trade.to.price.toNumber() * trade.to.tokenAmount.toNumber() : 0,
-                gasFeeInEth: trade ? (storeSwapInfo.fromChain.symbol == 'ETH' ? trade.gasFeeInfo.gasFeeInEth.toNumber() : 0) : 9999,
-                gasFeeInUsd: trade ? (storeSwapInfo.fromChain.symbol == 'ETH' ? trade.gasFeeInfo.gasFeeInUsd.toNumber() : 0) : 9999,
+            let dexes = []
+            storeSwapInfo.fromChain.dexes.forEach(dex => {
+                let trade = trades.find(t => t.type == dex.type);
+
+                if (trade == undefined || (trade != undefined && trade.error)) {
+                    dexes.push({
+                        name: dex.name,
+                        type: dex.type,
+                        trade: null,
+                        amount: 0,
+                        price: 0,
+                        gasFeeInEth: 9999,
+                        gasFeeInUsd: 9999,
+                    })
+                } else {
+                    dexes.push({
+                        name: dex.name,
+                        type: dex.type,
+                        trade: trade,
+                        amount: trade ? trade.to.tokenAmount.toNumber() : 0,
+                        price: trade ? trade.to.price.toNumber() * trade.to.tokenAmount.toNumber() : 0,
+                        gasFeeInEth: trade ? (storeSwapInfo.fromChain.symbol == 'ETH' ? trade.gasFeeInfo.gasFeeInEth.toNumber() : 0) : 9999,
+                        gasFeeInUsd: trade ? (storeSwapInfo.fromChain.symbol == 'ETH' ? trade.gasFeeInfo.gasFeeInUsd.toNumber() : 0) : 9999,
+                    })
+                }
             })
-        })
 
-        dexes.sort((a, b) => { return a.gasFeeInEth - b.gasFeeInEth; })
-        storeSwapInfo.dexes = dexes
-        storeSwapInfo.dex = dexes[0].trade ? dexes[0] : null
+            dexes.sort((a, b) => { return a.gasFeeInEth - b.gasFeeInEth; })
+            storeSwapInfo.dexes = dexes
+            storeSwapInfo.dex = dexes[0].trade ? dexes[0] : null
 
-        console.log(storeSwapInfo.dex)
+            console.log(storeSwapInfo.dex)
 
-        if (storeSwapInfo.dex) {
-            storeSwapInfo.toAmount = storeSwapInfo.dex.amount
-            storeSwapInfo.toPrice = storeSwapInfo.dex.price
+            if (storeSwapInfo.dex) {
+                storeSwapInfo.toAmount = storeSwapInfo.dex.amount
+                storeSwapInfo.toPrice = storeSwapInfo.dex.price
 
-            if (storeSwapInfo.fromAmount > storeSwapInfo.fromToken.balance) {
-                storeSwapInfo.status = 4
-            } else {
-                let isApprove = await storeSwapInfo.dex.trade.needApprove()
-                if (isApprove) storeSwapInfo.status = 1
-                else storeSwapInfo.status = 2
+                if (storeSwapInfo.fromAmount > storeSwapInfo.fromToken.balance) {
+                    storeSwapInfo.status = 4
+                } else {
+                    let isApprove = await storeSwapInfo.dex.trade.needApprove()
+                    if (isApprove) storeSwapInfo.status = 1
+                    else storeSwapInfo.status = 2
+                }
             }
+        } catch (err) {
+            console.log(err)
+            alert.set(err)
+            storeSwapInfo.status = 5
         }
 
         storeIsLoading = false
@@ -68,47 +92,57 @@ export const getCrossTrade = async () => {
     let storeIsLoading = get(isLoading)
 
     const blockchain = storeSwapInfo.fromChain.symbol
+    const options = {
+        disabledProviders: [TRADE_TYPE.ZRX_ETHEREUM]
+    }
 
     if (storeSwapInfo.fromToken != null && storeSwapInfo.toToken != null && storeSwapInfo.fromAmount > 0) {
-
         storeIsLoading = true
         isLoading.set(storeIsLoading)
 
-        let trades = await storeRubicSDK.crossChain.calculateTrade(
-            {
-                blockchain,
-                address: storeSwapInfo.fromToken.address
-            },
-            storeSwapInfo.fromAmount,
-            {
-                blockchain: storeSwapInfo.toChain.symbol,
-                address: storeSwapInfo.toToken.address
-            }
-        );
+        try {
+            let trades = await storeRubicSDK.crossChain.calculateTrade(
+                {
+                    blockchain,
+                    address: storeSwapInfo.fromToken.address
+                },
+                storeSwapInfo.fromAmount,
+                {
+                    blockchain: storeSwapInfo.toChain.symbol,
+                    address: storeSwapInfo.toToken.address
+                },
+                options
+            );
 
-        console.log(trades)
+            console.log(trades)
 
-        if (trades.length > 0) {
-            let trade = trades[0]
-            if (trade.error) {
-                storeSwapInfo.status = 6
+            if (trades.length > 0) {
+                let trade = trades[0]
+                if (trade.error) {
+                    storeSwapInfo.status = 6
 
-                storeSwapInfo = {
-                    ...storeSwapInfo, error: trade.error
-                }
-            } else {
-                storeSwapInfo.crossTrade = trade.trade
-                storeSwapInfo.toAmount = storeSwapInfo.crossTrade.to.tokenAmount.toNumber()
-                storeSwapInfo.toPrice = storeSwapInfo.crossTrade.to.tokenAmount.toNumber() * storeSwapInfo.crossTrade.to.price.toNumber()
-
-                if (storeSwapInfo.fromAmount > storeSwapInfo.fromToken.balance) {
-                    storeSwapInfo.status = 4
+                    storeSwapInfo = {
+                        ...storeSwapInfo, error: trade.error
+                    }
                 } else {
-                    let isApprove = await storeSwapInfo.crossTrade.needApprove()
-                    if (isApprove) storeSwapInfo.status = 1
-                    else storeSwapInfo.status = 2
+                    storeSwapInfo.crossTrade = trade.trade
+                    storeSwapInfo.toAmount = storeSwapInfo.crossTrade.to.tokenAmount.toNumber()
+                    storeSwapInfo.toPrice = storeSwapInfo.crossTrade.to.tokenAmount.toNumber() * storeSwapInfo.crossTrade.to.price.toNumber()
+
+                    if (storeSwapInfo.fromAmount > storeSwapInfo.fromToken.balance) {
+                        storeSwapInfo.status = 4
+                    } else {
+                        let isApprove = await storeSwapInfo.crossTrade.needApprove()
+                        if (isApprove) storeSwapInfo.status = 1
+                        else storeSwapInfo.status = 2
+                    }
                 }
             }
+        }
+        catch (err) {
+            console.log(err)
+            alert.set(err)
+            storeSwapInfo.status = 5
         }
 
         storeIsLoading = false
