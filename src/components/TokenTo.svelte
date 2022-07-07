@@ -44,7 +44,7 @@
         {/if}
     </div>
     <div class="flex flex-col">
-        {#if $swapInfo.crossTrade}
+        {#if $swapInfo.crossTrade || $swapInfo.dex}
             <input
                 type="number"
                 placeholder=""

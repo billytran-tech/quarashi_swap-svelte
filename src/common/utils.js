@@ -16,6 +16,7 @@ export const getTrades = async () => {
 
     if (storeSwapInfo.fromToken != null && storeSwapInfo.toToken != null && storeSwapInfo.fromAmount > 0) {
         storeIsLoading = true
+        storeSwapInfo.dex = null
         isLoading.set(storeIsLoading)
 
         try {
@@ -98,6 +99,7 @@ export const getCrossTrade = async () => {
 
     if (storeSwapInfo.fromToken != null && storeSwapInfo.toToken != null && storeSwapInfo.fromAmount > 0) {
         storeIsLoading = true
+        storeSwapInfo.crossTrade = null
         isLoading.set(storeIsLoading)
 
         try {
