@@ -18,6 +18,7 @@
     } from "../stores.js";
     import { getTokens, getTokenPrice } from "../common/utils";
     import { PAGE_SIZE } from "../constants/constant";
+    import { CROSS_CHAIN_TRADE_TYPE } from "../constants/trade-type";
 
     async function switchFromTo() {
         let chain = $swapInfo.fromChain;
@@ -42,7 +43,7 @@
             $tokens.page + 1,
             PAGE_SIZE
         );
-        $tokens.tokens = [...[], ...result.results]
+        $tokens.tokens = [...[], ...result.results];
         $tokens.page = $tokens.page + 1;
         $tokens.isEnd = result.next == null ? true : false;
     }
@@ -253,19 +254,9 @@
                     <div class="my-3" style="border-top: 1px solid #383636;" />
                     <div class="flex justify-between">
                         <span class="text-white">Network fee</span>
-                        <span class="text-white"
-                            >{$swapInfo.crossTrade.cryptoFeeToken._weiAmount
-                                .dividedBy(
-                                    Math.pow(
-                                        10,
-                                        $swapInfo.crossTrade.cryptoFeeToken
-                                            .decimals
-                                    )
-                                )
-                                .toNumber()
-                                .toFixed(5)}
-                            {$swapInfo.crossTrade.cryptoFeeToken.symbol} ≈ ${(
-                                $swapInfo.crossTrade.cryptoFeeToken._weiAmount
+                        {#if $swapInfo.crossTrade.type == CROSS_CHAIN_TRADE_TYPE.CELER || $swapInfo.crossTrade.type == CROSS_CHAIN_TRADE_TYPE.RUBIC}
+                            <span class="text-white"
+                                >{$swapInfo.crossTrade.cryptoFeeToken._weiAmount
                                     .dividedBy(
                                         Math.pow(
                                             10,
@@ -273,55 +264,84 @@
                                                 .decimals
                                         )
                                     )
-                                    .toNumber() *
-                                $swapInfo.crossTrade.cryptoFeeToken._price.toNumber()
-                            ).toFixed(3)}</span
-                        >
+                                    .toNumber()
+                                    .toFixed(5)}
+                                {$swapInfo.crossTrade.cryptoFeeToken
+                                    .symbol}</span
+                            >
+                        {:else if $swapInfo.crossTrade.type == CROSS_CHAIN_TRADE_TYPE.SYMBIOSIS}
+                            <span class="text-white"
+                                >{$swapInfo.crossTrade.networkFee
+                                    .toNumber()
+                                    .toFixed(5)}
+                                {$swapInfo.crossTrade.networkFeeSymbol}</span
+                            >
+                        {/if}
                     </div>
                     <div class="flex justify-between">
                         <span class="text-white">Protocol fee</span>
-                        <span class="text-white"
-                            >0.3% ≈ {$swapInfo.crossTrade.transitFeeToken._weiAmount
-                                .dividedBy(
-                                    Math.pow(
-                                        10,
-                                        $swapInfo.crossTrade.transitFeeToken
-                                            .decimals
+                        {#if $swapInfo.crossTrade.type == CROSS_CHAIN_TRADE_TYPE.CELER || $swapInfo.crossTrade.type == CROSS_CHAIN_TRADE_TYPE.RUBIC}
+                            <span class="text-white"
+                                >0.3% ≈ {$swapInfo.crossTrade.transitFeeToken._weiAmount
+                                    .dividedBy(
+                                        Math.pow(
+                                            10,
+                                            $swapInfo.crossTrade.transitFeeToken
+                                                .decimals
+                                        )
                                     )
-                                )
-                                .toNumber()
-                                .toFixed(5)} USDC</span
-                        >
+                                    .toNumber()
+                                    .toFixed(5)} USDC</span
+                            >
+                        {:else if $swapInfo.crossTrade.type == CROSS_CHAIN_TRADE_TYPE.SYMBIOSIS}
+                            <span class="text-white"
+                                >{$swapInfo.crossTrade.feePercent}% ≈ {$swapInfo.crossTrade.fee
+                                    .toNumber()
+                                    .toFixed(5)}
+                                {$swapInfo.crossTrade.feeSymbol}</span
+                            >
+                        {/if}
                     </div>
                     <div class="my-3" style="border-top: 1px solid #383636;" />
-                    <div class="flex justify-between">
-                        <span class="text-white"
-                            >Price impact in source network</span
-                        >
-                        <span class="text-white"
-                            >{$swapInfo.crossTrade.priceImpactData
-                                .priceImpactFrom < 0.01 ||
-                            $swapInfo.crossTrade.priceImpactData
-                                .priceImpactFrom == null
-                                ? "<0.01"
-                                : $swapInfo.crossTrade.priceImpactData
-                                      .priceImpactFrom}%</span
-                        >
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-white"
-                            >Price impact in target network</span
-                        >
-                        <span class="text-white"
-                            >{$swapInfo.crossTrade.priceImpactData
-                                .priceImpactTo < 0.01 ||
-                            $swapInfo.crossTrade.priceImpactData
-                                .priceImpactTo == null
-                                ? "<0.01"
-                                : $swapInfo.crossTrade.priceImpactData
-                                      .priceImpactTo}%</span
-                        >
-                    </div>
+                    {#if $swapInfo.crossTrade.type == CROSS_CHAIN_TRADE_TYPE.CELER || $swapInfo.crossTrade.type == CROSS_CHAIN_TRADE_TYPE.RUBIC}
+                        <div class="flex justify-between">
+                            <span class="text-white"
+                                >Price impact in source network</span
+                            >
+                            <span class="text-white"
+                                >{$swapInfo.crossTrade.priceImpactData
+                                    .priceImpactFrom < 0.01 ||
+                                $swapInfo.crossTrade.priceImpactData
+                                    .priceImpactFrom == null
+                                    ? "<0.01"
+                                    : $swapInfo.crossTrade.priceImpactData
+                                          .priceImpactFrom}%</span
+                            >
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white"
+                                >Price impact in target network</span
+                            >
+                            <span class="text-white"
+                                >{$swapInfo.crossTrade.priceImpactData
+                                    .priceImpactTo < 0.01 ||
+                                $swapInfo.crossTrade.priceImpactData
+                                    .priceImpactTo == null
+                                    ? "<0.01"
+                                    : $swapInfo.crossTrade.priceImpactData
+                                          .priceImpactTo}%</span
+                            >
+                        </div>
+                    {:else if $swapInfo.crossTrade.type == CROSS_CHAIN_TRADE_TYPE.SYMBIOSIS}
+                        <div class="flex justify-between">
+                            <span class="text-white"
+                                >Price impact</span
+                            >
+                            <span class="text-white"
+                                >{$swapInfo.crossTrade.priceImpact}%</span
+                            >
+                        </div>
+                    {/if}
                     <div class="flex justify-between">
                         <span class="text-white">Minimum received</span>
                         <span class="text-white"

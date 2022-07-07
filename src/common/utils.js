@@ -119,10 +119,17 @@ export const getCrossTrade = async () => {
             if (trades.length > 0) {
                 let trade = trades[0]
                 if (trade.error) {
-                    storeSwapInfo.status = 6
-
-                    storeSwapInfo = {
-                        ...storeSwapInfo, error: trade.error
+                    if (trade.trade) {
+                        storeSwapInfo.status = 6
+                        storeSwapInfo = {
+                            ...storeSwapInfo, error: trade.error
+                        }
+                    } else {
+                        //storeSwapInfo.crossTrade = null
+                        storeSwapInfo = {
+                            ...storeSwapInfo, error: trade.error, crossTrade: null
+                        }
+                        storeSwapInfo.status = 0
                     }
                 } else {
                     storeSwapInfo.crossTrade = trade.trade

@@ -1,10 +1,5 @@
 <script>
-    import {
-        selectChain,
-        swapInfo,
-        menu,
-        tokens,
-    } from "../stores.js";
+    import { selectChain, swapInfo, menu, tokens } from "../stores.js";
     import SelectToken from "./SelectToken.svelte";
     import { getTokens } from "../common/utils";
     import { PAGE_SIZE } from "../constants/constant";
@@ -49,20 +44,37 @@
         {/if}
     </div>
     <div class="flex flex-col">
-        <input
-            type="number"
-            placeholder=""
-            id="to_amount"
-            value={$swapInfo.toAmount > 0 ? $swapInfo.toAmount.toFixed(5) : ""}
-            class="bg-transparent text-2xl text-gray-300 border-0 outline-0 token-in-out"
-            disabled
-        />
-        {#if $swapInfo.toPrice > 0}
-            <div class="text-gray-200 token-in-out">
-                ${$swapInfo.toPrice.toFixed(2)}
-            </div>
+        {#if $swapInfo.crossTrade}
+            <input
+                type="number"
+                placeholder=""
+                id="to_amount"
+                value={$swapInfo.toAmount > 0
+                    ? $swapInfo.toAmount.toFixed(5)
+                    : ""}
+                class="bg-transparent text-2xl text-gray-300 border-0 outline-0 token-in-out"
+                disabled
+            />
+            {#if $swapInfo.toPrice > 0}
+                <div class="text-gray-200 token-in-out">
+                    ${$swapInfo.toPrice.toFixed(2)}
+                </div>
+            {:else}
+                <div />
+            {/if}
         {:else}
-            <div />
+            {#if $swapInfo.hasOwnProperty("error")}
+                <input
+                    type="text"
+                    placeholder=""
+                    id="to_amount"
+                    value="Trading is not available"
+                    class="bg-transparent text-gray-300 border-0 outline-0 token-in-out"
+                    disabled
+                />
+            {:else}
+                <div />
+            {/if}
         {/if}
     </div>
 </div>

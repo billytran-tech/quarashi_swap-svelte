@@ -28,3 +28,9 @@ export const TRADE_TYPE = {
     TRISOLARIS: 'TRISOLARIS',
     WANNA_SWAP: 'WANNA_SWAP'
 };
+
+export const CROSS_CHAIN_TRADE_TYPE = {
+    CELER: 'CELER',
+    SYMBIOSIS: 'SYMBIOSIS',
+    RUBIC: 'RUBIC'
+};
