@@ -41,8 +41,12 @@
                 await $swapInfo.crossTrade.swap({ onConfirm, onApprove });
             }
         } catch (err) {
-            console.log(err);
-            $alert = err;
+            console.log(err.stack.includes("InsufficientFundsError"));
+            if (err.stack.includes("InsufficientFundsError")) {
+                $alert = "Insufficient funds error.";
+            } else {
+                $alert = err;
+            }
         }
 
         $isLoading = false;
