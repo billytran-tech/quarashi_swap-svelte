@@ -37,6 +37,17 @@ export const swapInfo = writable(
     }
 )
 
+export const tradeSetting = writable(
+    {
+        auto_slippage_tolerance: true,
+        slippage_tolerance_swaps: 2,
+        slippage_tolerance_multichain: 4,
+        transaction_deadline: 20,
+        disable_multihops: true,
+        auto_refresh: false
+    }
+)
+
 export const isLoading = writable(false)
 export const isTokenLoading = writable(false)
 export const alert = writable('')

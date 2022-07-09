@@ -1,5 +1,5 @@
 import { get } from 'svelte/store';
-import { swapInfo, rubicSDK, isLoading, isTokenLoading, alert } from '../stores.js'
+import { swapInfo, rubicSDK, isLoading, isTokenLoading, alert, tradeSetting } from '../stores.js'
 import { NATIVE_TOKEN_ADDRESS } from '../constants/native-token-address';
 import { TRADE_TYPE } from '../constants/trade-type'
 
@@ -7,11 +7,15 @@ export const getTrades = async () => {
     let storeSwapInfo = get(swapInfo)
     let storeRubicSDK = get(rubicSDK)
     let storeIsLoading = get(isLoading)
+    let storeTradeSetting = get(tradeSetting)
 
     const blockchain = storeSwapInfo.fromChain.symbol
     let trades = []
     const options = {
-        disabledProviders: [TRADE_TYPE.ZRX_ETHEREUM]
+        disabledProviders: [TRADE_TYPE.ZRX_ETHEREUM],
+        disableMultihops: storeTradeSetting.disable_multihops,
+        slippageTolerance: storeTradeSetting.slippage_tolerance_swaps/100,
+        deadlineMinutes: storeTradeSetting.transaction_deadline
     }
 
     if (storeSwapInfo.fromToken != null && storeSwapInfo.toToken != null && storeSwapInfo.fromAmount > 0) {
@@ -91,10 +95,12 @@ export const getCrossTrade = async () => {
     let storeSwapInfo = get(swapInfo)
     let storeRubicSDK = get(rubicSDK)
     let storeIsLoading = get(isLoading)
+    let storeTradeSetting = get(tradeSetting)
 
     const blockchain = storeSwapInfo.fromChain.symbol
     const options = {
-        disabledProviders: [TRADE_TYPE.ZRX_ETHEREUM]
+        disabledProviders: [TRADE_TYPE.ZRX_ETHEREUM],
+        slippageTolerance: storeTradeSetting.slippage_tolerance_multichain/100
     }
 
     if (storeSwapInfo.fromToken != null && storeSwapInfo.toToken != null && storeSwapInfo.fromAmount > 0) {

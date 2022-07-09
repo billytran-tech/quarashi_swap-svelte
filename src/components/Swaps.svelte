@@ -7,6 +7,7 @@
     import DexList from "./DexList.svelte";
     import CrossChain from "./CrossChain.svelte";
     import ButtonGroup from "./ButtonGroup.svelte";
+    import TradeSetting from "./TradeSetting.svelte";
     import {
         swapInfo,
         menu,
@@ -83,8 +84,21 @@
 <div class="flex flex-col w-full">
     <div class="card">
         <div class="card-body">
-            <div class="flex justify-between">
+            <div class="flex justify-between items-center">
                 <span class="text-white">Select tokens:</span>
+                <div class="dropdown dropdown-end">
+                    <label tabindex="0" class="trade-setting-icon"
+                        ><img
+                            src="/icon_slippage_tolerance.png"
+                            alt="icon image"
+                            width="24"
+                            height="24"
+                        /></label
+                    >
+                    <div tabindex="0" class="dropdown-content p-3 shadow bg-gray-800 text-white rounded-box w-80">
+                        <TradeSetting />
+                    </div>
+                </div>
             </div>
 
             <div
@@ -334,9 +348,7 @@
                         </div>
                     {:else if $swapInfo.crossTrade.type == CROSS_CHAIN_TRADE_TYPE.SYMBIOSIS}
                         <div class="flex justify-between">
-                            <span class="text-white"
-                                >Price impact</span
-                            >
+                            <span class="text-white">Price impact</span>
                             <span class="text-white"
                                 >{$swapInfo.crossTrade.priceImpact}%</span
                             >
@@ -412,5 +424,9 @@
     input[type="number"]::-webkit-outer-spin-button {
         -webkit-appearance: none;
         margin: 0;
+    }
+
+    .trade-setting-icon {
+        cursor: pointer;
     }
 </style>
