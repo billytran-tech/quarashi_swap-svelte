@@ -54,9 +54,7 @@
                 .toNumber();
             token = {
                 ..._token,
-                balance: Number.isInteger(balance)
-                    ? balance
-                    : balance.toFixed(4),
+                balance: balance,
             };
         } catch (err) {
             token = {
@@ -116,7 +114,7 @@
         <div class="text-xs font-thin">{token.name}</div>
     </div>
     {#if token.hasOwnProperty("balance") && token.balance > 0}
-        <span class="text-white">{token.balance}</span>
+        <span class="text-white">{token.balance.toFixed(5)}</span>
     {/if}
     {#if isFavorite}
         <svg

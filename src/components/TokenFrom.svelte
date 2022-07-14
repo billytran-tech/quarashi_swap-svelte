@@ -65,7 +65,7 @@
         {/if}
         {#if $swapInfo.fromToken != null && $swapInfo.fromToken.balance > 0}
             <div class="text-gray-200">
-                You have <span>{$swapInfo.fromToken.balance}</span
+                You have <span>{$swapInfo.fromToken.balance.toFixed(5)}</span
                 >&nbsp;&nbsp;<span
                     style="color: #C921CD; cursor: pointer;"
                     on:click={handleMax}>MAX</span
