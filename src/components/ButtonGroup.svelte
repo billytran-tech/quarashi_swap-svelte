@@ -45,7 +45,7 @@
             if (err.stack.includes("InsufficientFundsError")) {
                 $alert = "Insufficient funds error.";
             } else if (err.stack.includes("Ethereum")) {
-                $alert = "Invalid Ethereum";
+                $alert = "Wallet is not Connected";
             } else {
                 $alert = err;
             }
