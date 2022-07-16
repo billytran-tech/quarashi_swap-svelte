@@ -328,9 +328,7 @@
                 .toNumber();
             $swapInfo.fromToken = {
                 ...$swapInfo.fromToken,
-                balance: Number.isInteger(balance)
-                    ? balance
-                    : balance.toFixed(4),
+                balance: balance,
             };
         }
 

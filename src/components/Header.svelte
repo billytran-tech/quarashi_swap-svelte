@@ -119,7 +119,7 @@
             }
             
             let balance = bigNum.dividedBy(Math.pow(10, $swapInfo.fromToken.decimals)).toNumber()
-            $swapInfo.fromToken = {...$swapInfo.fromToken, balance: Number.isInteger(balance) ? balance : balance.toFixed(4)}
+            $swapInfo.fromToken = {...$swapInfo.fromToken, balance: balance}
         }
         
         const walletProvider = $storeWalletProvider
