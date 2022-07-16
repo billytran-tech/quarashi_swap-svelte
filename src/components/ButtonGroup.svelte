@@ -44,6 +44,8 @@
             console.log(err.stack.includes("InsufficientFundsError"));
             if (err.stack.includes("InsufficientFundsError")) {
                 $alert = "Insufficient funds error.";
+            } else if (err.stack.includes("Ethereum")) {
+                $alert = "Invalid Ethereum";
             } else {
                 $alert = err;
             }
@@ -64,6 +66,8 @@
         $isLoading = false;
         $isApproveSwap = true;
         $swapInfo.hash = hash;
+
+        document.getElementById("from_amount").value = "";
 
         if ($menu == "multichain") {
             let json = localStorage.getItem($walletAddress);
@@ -201,16 +205,12 @@
             if (fromTo == "from") {
                 $swapInfo.fromToken = {
                     ..._token,
-                    balance: Number.isInteger(balance)
-                        ? balance
-                        : balance.toFixed(4),
+                    balance: balance,
                 };
             } else {
                 $swapInfo.toToken = {
                     ..._token,
-                    balance: Number.isInteger(balance)
-                        ? balance
-                        : balance.toFixed(4),
+                    balance: balance,
                 };
             }
         } catch (err) {

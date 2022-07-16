@@ -14,7 +14,9 @@
         $swapInfo.dexes = []
         $swapInfo.dex = null
         $swapInfo.crossTrade = null
-        $swapInfo.status = 0        
+        $swapInfo.status = 0
+        
+        document.getElementById("from_amount").value = ''
 
         if($menu == 'swaps') getTrades()
         else getCrossTrade()

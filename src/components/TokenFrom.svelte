@@ -34,7 +34,7 @@
     function handleMax() {
         $swapInfo.fromAmount = $swapInfo.fromToken.balance;
         document.getElementById("from_amount").value =
-            $swapInfo.fromToken.balance;
+            $swapInfo.fromToken.balance.toFixed(5);
 
         if ($menu == "swaps") getTrades();
         else getCrossTrade();
@@ -86,7 +86,7 @@
         {#if isNaN($swapInfo.fromPrice) || $swapInfo.fromPrice == 0}
             <div />
         {:else}
-            <div class="text-gray-200 token-in-out">
+            <div class="text-gray-200 token-in-out" id="token_in_price">
                 ${$swapInfo.fromPrice.toFixed(2)}
             </div>
         {/if}
